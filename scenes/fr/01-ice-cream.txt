@@ -1,0 +1,34 @@
+title: Ordering Ice Cream in French
+scene: town
+
+[story]
+@scene town
+> Marinette enters left
+& Adrien enters right
+> Marinette looks excited
+Marinette: Regarde, des glaces ! | Look, ice creams!
+> Pierre enters right to center
+Pierre: Bonjour ! Qu'est-ce que vous voulez ? | Hello! What would you like?
+> Marinette looks happy
+Marinette: Je voudrais une glace à la fraise, s'il vous plaît. | I would like a strawberry ice cream, please.
+> Adrien thinks
+Adrien: Moi, une glace au chocolat. | Me, a chocolate ice cream.
+Pierre: Dans un cornet ou dans un pot ? | In a cone or in a cup?
+Adrien: Dans un cornet, s'il vous plaît. | In a cone, please.
+> Marinette buys ice cream
+& Adrien buys ice cream
+Pierre: Voilà ! Ça fait six euros. | Here you go! That's six euros.
+Marinette: Merci beaucoup ! | Thank you very much!
+> Marinette eats ice cream
+& Adrien eats ice cream
+Adrien: Mmm, c'est délicieux ! | Mmm, it's delicious!
+
+[vocab]
+vocab: Je voudrais... | I would like... | zhuh voo-DRAY
+example: Je voudrais une glace. | I would like an ice cream.
+vocab: une glace | an ice cream | oon GLASS
+example: Une glace à la fraise. | A strawberry ice cream.
+vocab: Dans un cornet | In a cone | dahn zuhn kor-NAY
+example: Dans un cornet, s'il vous plaît. | In a cone, please.
+vocab: C'est délicieux ! | It's delicious! | say day-lee-SYUH
+example: C'est délicieux, merci ! | It's delicious, thank you!

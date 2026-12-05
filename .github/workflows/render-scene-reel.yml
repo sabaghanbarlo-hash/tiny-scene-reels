@@ -1,0 +1,49 @@
+name: Render scene reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      engine:
+        description: "fr (Tiny French) or jp (Tiny Japanese)"
+        required: true
+        default: "fr"
+      script:
+        description: "Script path inside scenes/, e.g. fr/01-ice-cream.txt"
+        required: true
+        default: "fr/01-ice-cream.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ENGINE: ${{ github.event.inputs.engine }}
+      SCRIPT: ${{ github.event.inputs.script }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-cjk fonts-dejavu-core fonts-liberation
+      - name: Install Python packages
+        run: pip install -r "$ENGINE/requirements.txt"
+      - name: Preview frames (no voices, quick check)
+        run: python scene_reel.py "$ENGINE" "scenes/$SCRIPT" --dummy-audio --preview previews
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview-frames
+          path: previews/
+          if-no-files-found: ignore
+      - name: Render video
+        env:
+          STRICT_VOICE: "1"
+        run: python scene_reel.py "$ENGINE" "scenes/$SCRIPT" -o output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene-reel
+          path: output/

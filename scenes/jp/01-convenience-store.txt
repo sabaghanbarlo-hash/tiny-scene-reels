@@ -1,0 +1,33 @@
+title: At the Convenience Store
+scene: store
+
+[story]
+@scene store
+> Mika enters left
+& Alex enters right
+> Mika looks happy
+Mika: のどがかわいたね。 | I'm thirsty, aren't you?
+Alex: うん。飲み物を買おう。 | Yeah. Let's buy some drinks.
+> Hana enters right to center
+Hana: いらっしゃいませ。 | Welcome.
+> Mika buys a drink
+Mika: これをください。 | This one, please.
+Hana: ひゃくごじゅうえんです。 | It's 150 yen.
+> Alex buys a drink
+Alex: ぼくもこれをください。 | I'll have this one too, please.
+Hana: ありがとうございます。 | Thank you very much.
+> Mika drinks
+& Alex drinks
+Mika: おいしい！ | Delicious!
+> Alex looks happy
+Alex: ここの飲み物は最高だね。 | The drinks here are the best.
+
+[vocab]
+vocab: これをください | This one, please
+example: これをください。 | This one, please.
+vocab: いらっしゃいませ | Welcome (shop greeting)
+example: いらっしゃいませ。 | Welcome.
+vocab: のどがかわいた | I'm thirsty
+example: のどがかわいた。 | I'm thirsty.
+vocab: おいしい | Delicious
+example: これはおいしい。 | This is delicious.
