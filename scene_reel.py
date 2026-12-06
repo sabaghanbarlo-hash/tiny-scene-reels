@@ -206,6 +206,34 @@ class ReelRenderer:
         cv.paste(s, (0, TALL_Y), mask)
         return cv.convert("RGBA")
 
+    def _card(self, tag, blocks, cw=960, min_h=0, vpad=110):
+        """Same card as the engine's, in this brand's color (blue for French, pink for Japanese)."""
+        L, th = self.L, self.th
+        pad = 52
+        rows = []
+        for text, size, bold, color, gap in blocks:
+            f = L.font(size, bold)
+            ls = L.wrap(text, f, cw - 2 * pad)
+            for k, ln in enumerate(ls):
+                rows.append((ln, f, color, int(size * 1.3) + (gap if k == len(ls) - 1 else 0)))
+        body = sum(r[3] for r in rows)
+        h = max(min_h, body + vpad)
+        size = (cw + 80, h + 80)
+        m = Image.new("L", size, 0)
+        ImageDraw.Draw(m).rounded_rectangle((40, 52, 40 + cw, 52 + h), radius=56, fill=90)
+        sh = Image.new("RGBA", size, (60, 70, 110, 0))
+        sh.putalpha(m.filter(ImageFilter.GaussianBlur(16)))
+        img = Image.alpha_composite(Image.new("RGBA", size, (0, 0, 0, 0)), sh)
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle((40, 40, 40 + cw, 40 + h), radius=56, fill=th["tint"] + (250,), outline=th["main"], width=7)
+        y = 40 + 58 + (h - 58 - 30 - body) / 2
+        for text, f, color, adv in rows:
+            d.text((40 + cw / 2, y), text, font=f, fill=color, anchor="ma")
+            y += adv
+        p = L.pill(tag, th["main"])
+        img.paste(p, (84, 40 - p.height // 2), p)
+        return img
+
     def _line_card(self, ln):
         L = self.L
         blocks = [(ln["jp"], 70, True, L.INK, 10)]
