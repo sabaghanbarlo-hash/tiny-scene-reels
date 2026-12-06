@@ -47,7 +47,9 @@ jobs:
       - name: Render video
         env:
           STRICT_VOICE: "1"
-        run: python scene_reel.py "$ENGINE" "scenes/$SCRIPT" -o output --layout "$LAYOUT"
+        run: |
+          python scene_reel.py "$ENGINE" "scenes/$SCRIPT" -o output --layout "$LAYOUT" --youtube
+          echo "---- YouTube description ----"; cat output/*.description.txt; ls -la output
       - uses: actions/upload-artifact@v4
         with:
           name: scene-reel
