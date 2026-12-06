@@ -11,7 +11,7 @@ Marinette: Regarde cette écharpe ! | Look at this scarf!
 Camille: Vous voulez l'essayer ? | Would you like to try it on?
 > Marinette puts on a red scarf
 Marinette: Oui, je voudrais l'essayer. | Yes, I would like to try it on.
-> Adrien smiles
+> Adrien looks happy
 Adrien: Elle te va très bien ! | It looks great on you!
 > Marinette looks happy
 Marinette: Elle est jolie, non ? | It's pretty, isn't it?
