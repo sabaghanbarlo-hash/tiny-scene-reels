@@ -234,6 +234,13 @@ class ReelRenderer:
         img.paste(p, (84, 40 - p.height // 2), p)
         return img
 
+    @staticmethod
+    def _paste(fr, img, x, y, f=1.0):
+        if f < 1:
+            img = img.copy()
+            img.putalpha(img.getchannel("A").point(lambda v: int(v * f)))
+        fr.paste(img, (x, y), img)
+
     def _line_card(self, ln):
         L = self.L
         blocks = [(ln["jp"], 70, True, L.INK, 10)]
