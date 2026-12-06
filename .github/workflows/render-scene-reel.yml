@@ -11,6 +11,10 @@ on:
         description: "Script path inside scenes/, e.g. fr/01-ice-cream.txt"
         required: true
         default: "fr/01-ice-cream.txt"
+      layout:
+        description: "wide (version 1) or tall (version 2, full-screen look)"
+        required: false
+        default: "wide"
 
 permissions:
   contents: read
@@ -22,6 +26,7 @@ jobs:
     env:
       ENGINE: ${{ github.event.inputs.engine }}
       SCRIPT: ${{ github.event.inputs.script }}
+      LAYOUT: ${{ github.event.inputs.layout }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,7 +37,7 @@ jobs:
       - name: Install Python packages
         run: pip install -r "$ENGINE/requirements.txt"
       - name: Preview frames (no voices, quick check)
-        run: python scene_reel.py "$ENGINE" "scenes/$SCRIPT" --dummy-audio --preview previews
+        run: python scene_reel.py "$ENGINE" "scenes/$SCRIPT" --dummy-audio --preview previews --layout "$LAYOUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -42,7 +47,7 @@ jobs:
       - name: Render video
         env:
           STRICT_VOICE: "1"
-        run: python scene_reel.py "$ENGINE" "scenes/$SCRIPT" -o output
+        run: python scene_reel.py "$ENGINE" "scenes/$SCRIPT" -o output --layout "$LAYOUT"
       - uses: actions/upload-artifact@v4
         with:
           name: scene-reel

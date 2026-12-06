@@ -17,6 +17,7 @@ VW, VH = 1080, 1920
 STRIP_X, STRIP_Y, STRIP_W = 0, 470, 1080   # the scene fills the full width of the screen
 CROP_TOP, CROP_BOTTOM = 166, 1080          # below the engine's own title bar, down to the bottom of the scene
 CARD_Y = 1120
+TALL_Y, TALL_CARD_Y = 600, 1320            # layout "tall": scene in the middle, soft full-screen extension above and below
 THEMES = {   # card colors: Tiny French is blue, Tiny Japanese is pink
     "fr": dict(main=(66, 133, 230), dark=(36, 88, 170), tint=(238, 245, 255), bg_top=(243, 248, 255), bg_bot=(220, 235, 252)),
     "jp": dict(main=(236, 98, 150), dark=(188, 58, 108), tint=(255, 240, 246), bg_top=(255, 245, 249), bg_bot=(252, 227, 238)),
@@ -37,6 +38,14 @@ def load_engine(key):
     sys.modules["storylesson"] = mod
     spec.loader.exec_module(mod)
     return mod
+
+
+def tighten(L):
+    """Layout 'tall': the two hosts stand closer to the middle so the crop can be tighter (bigger characters)."""
+    hosts = sorted([c for c in L.CHARS.values() if not c.get("extra")], key=lambda c: c["x"])
+    if len(hosts) == 2:
+        hosts[0]["x"] = 510 - L.SPRITE_W // 2
+        hosts[1]["x"] = 1410 - L.SPRITE_W // 2
 
 
 def reel_build(L, path, rate, dummy, tmp, cta_say):
@@ -83,8 +92,8 @@ def reel_build(L, path, rate, dummy, tmp, cta_say):
 
 
 class ReelRenderer:
-    def __init__(self, L, B, brand, cta_text, theme):
-        self.L, self.B, self.brand, self.cta, self.th = L, B, brand, cta_text, theme
+    def __init__(self, L, B, brand, cta_text, theme, tall=False):
+        self.L, self.B, self.brand, self.cta, self.th, self.tall = L, B, brand, cta_text, theme, tall
         hosts = [c for c in L.CHARS.values() if not c.get("extra")]
         centers = [c["x"] + L.SPRITE_W // 2 for c in hosts]
         pad = int(L.SPRITE_W * 0.42)                      # half a character plus some air
@@ -95,6 +104,7 @@ class ReelRenderer:
         self.R = L.Renderer(B)
         self.cache = {}
         self.bg = self._background(B["meta"]["title"])
+        self.overlay = self._overlay(B["meta"]["title"]) if tall else None
 
     def _background(self, title):
         L = self.L
@@ -120,14 +130,51 @@ class ReelRenderer:
         d.text((VW / 2, 1800), self.brand + "  \u00b7  a new tiny story every day", font=L.font(36, False), fill=self.th["dark"], anchor="ma")
         return bg
 
-    def _strip(self, land):
+    def _strip(self, land, edges=True):
         c = self.crop
         h = round((c[3] - c[1]) * STRIP_W / (c[2] - c[0]))
         s = land.convert("RGB").crop(c).resize((STRIP_W, h), Image.LANCZOS)
-        d = ImageDraw.Draw(s)
-        d.rectangle((0, 0, s.width, 5), fill=self.th["main"])             # thin colored edges top and bottom
-        d.rectangle((0, s.height - 6, s.width, s.height), fill=self.th["main"])
+        if edges:
+            d = ImageDraw.Draw(s)
+            d.rectangle((0, 0, s.width, 5), fill=self.th["main"])         # thin colored edges top and bottom
+            d.rectangle((0, s.height - 6, s.width, s.height), fill=self.th["main"])
         return s.convert("RGBA")
+
+    def _overlay(self, title):
+        """Tall layout: brand pill and hook title on soft plates, drawn over the extended scene."""
+        L = self.L
+        ov = Image.new("RGBA", (VW, VH), (0, 0, 0, 0))
+        p = L.pill(self.brand, self.th["main"], size=40)
+        ov.paste(p, ((VW - p.width) // 2, 120), p)
+        for size in (78, 68, 58, 50):
+            f = L.font(size, True)
+            lines = L.wrap(title, f, 900)
+            if len(lines) <= 2:
+                break
+        lines = lines[:2]
+        lh = int(size * 1.28)
+        tw = max(int(f.getlength(ln)) for ln in lines)
+        plate = (VW // 2 - tw // 2 - 50, 215 - 26, VW // 2 + tw // 2 + 50, 215 + lh * len(lines) + 14)
+        d = ImageDraw.Draw(ov)
+        d.rounded_rectangle(plate, radius=48, fill=self.th["tint"] + (235,), outline=self.th["main"], width=6)
+        y = 215
+        for ln in lines:
+            d.text((VW / 2, y), ln, font=f, fill=L.INK, anchor="ma")
+            y += lh
+        return ov
+
+    def _tall_canvas(self, strip):
+        """Full-screen 9:16 frame: the scene in the middle, its own top and bottom colors softly extended."""
+        s = strip.convert("RGB")
+        h = s.height
+        top = s.crop((0, 0, s.width, 18)).resize((VW, TALL_Y)).filter(ImageFilter.GaussianBlur(28))
+        bot_h = VH - TALL_Y - h
+        bot = s.crop((0, h - 18, s.width, h)).resize((VW, bot_h)).filter(ImageFilter.GaussianBlur(28))
+        cv = Image.new("RGB", (VW, VH))
+        cv.paste(top, (0, 0))
+        cv.paste(bot, (0, TALL_Y + h))
+        cv.paste(s, (0, TALL_Y))
+        return cv.convert("RGBA")
 
     def _card(self, tag, blocks, cw=960, min_h=0, vpad=110):
         """Same card as the engine's, in this brand's color (blue for French, pink for Japanese)."""
@@ -218,15 +265,19 @@ class ReelRenderer:
             self._cta(fr, seg, tt, who, mouth, i)
         else:
             land = R.stage(seg, i, tt, who, mouth)
-            strip = self._strip(land)
-            fr.paste(strip, (STRIP_X, STRIP_Y), strip)
+            if self.tall:
+                fr = self._tall_canvas(self._strip(land, edges=False))
+                fr.alpha_composite(self.overlay)
+            else:
+                strip = self._strip(land)
+                fr.paste(strip, (STRIP_X, STRIP_Y), strip)
             if kind == "story":
                 ln = seg["line"]
                 key = ("line", id(ln))
                 if key not in self.cache:
                     self.cache[key] = self._line_card(ln)
                 c = self.cache[key]
-                self._paste(fr, c, (VW - c.width) // 2, CARD_Y, min(1, (tt - seg["start"]) / 0.2))
+                self._paste(fr, c, (VW - c.width) // 2, TALL_CARD_Y if self.tall else CARD_Y, min(1, (tt - seg["start"]) / 0.2))
         return fr.convert("RGB")
 
 
@@ -240,16 +291,20 @@ def main():
     ap.add_argument("--preview", metavar="DIR", help="save a few PNG frames and exit (no video)")
     ap.add_argument("--cta", help="call-to-action text on the last screen (also spoken)")
     ap.add_argument("--brand", help="brand name shown at the top")
+    ap.add_argument("--layout", choices=["wide", "tall"], default="wide",
+                    help="wide = scene strip with cream space (version 1); tall = full-screen look, bigger characters (version 2)")
     a = ap.parse_args()
     script, out_dir = os.path.abspath(a.script), os.path.abspath(a.out)
     prev_dir = os.path.abspath(a.preview) if a.preview else None
     brand = a.brand or BRANDS[a.engine]["name"]
     cta = a.cta or BRANDS[a.engine]["cta"]
     L = load_engine(a.engine)
-    stem = os.path.splitext(os.path.basename(script))[0]
+    if a.layout == "tall":
+        tighten(L)
+    stem = os.path.splitext(os.path.basename(script))[0] + ("-tall" if a.layout == "tall" else "")
     with tempfile.TemporaryDirectory() as tmp:
         B = reel_build(L, script, a.rate, a.dummy_audio, tmp, cta)
-        R = ReelRenderer(L, B, brand, cta, THEMES[a.engine])
+        R = ReelRenderer(L, B, brand, cta, THEMES[a.engine], tall=(a.layout == "tall"))
         print(f"Timeline ready: {B['total']:.1f} s, {B['n']} frames, {len(B['segs'])} beats")
         if prev_dir:
             os.makedirs(prev_dir, exist_ok=True)
