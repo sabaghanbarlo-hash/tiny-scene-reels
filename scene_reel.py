@@ -10,13 +10,17 @@ with big caption cards under it, then a short recap and a call to action.
     python scene_reel.py jp scenes/jp/01-convenience-store.txt --dummy-audio --preview previews
 """
 import argparse, importlib.util, os, subprocess, sys, tempfile
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 VW, VH = 1080, 1920
-STRIP_X, STRIP_Y, STRIP_W = 40, 560, 1000
-CROP = (0, 170, 1920, 950)            # the wide scene, without the engine's own title bar and the floor edge
-CARD_Y = 1040
+STRIP_X, STRIP_Y, STRIP_W = 0, 470, 1080   # the scene fills the full width of the screen
+CROP_TOP, CROP_BOTTOM = 166, 1080          # below the engine's own title bar, down to the bottom of the scene
+CARD_Y = 1120
+THEMES = {   # card colors: Tiny French is blue, Tiny Japanese is pink
+    "fr": dict(main=(66, 133, 230), dark=(36, 88, 170), tint=(238, 245, 255), bg_top=(243, 248, 255), bg_bot=(220, 235, 252)),
+    "jp": dict(main=(236, 98, 150), dark=(188, 58, 108), tint=(255, 240, 246), bg_top=(255, 245, 249), bg_bot=(252, 227, 238)),
+}
 BRANDS = {
     "fr": dict(name="Tiny French", cta="Follow Tiny French for a new tiny story every day!"),
     "jp": dict(name="Tiny Japanese", cta="Follow Tiny Japanese for a new tiny story every day!"),
@@ -79,8 +83,14 @@ def reel_build(L, path, rate, dummy, tmp, cta_say):
 
 
 class ReelRenderer:
-    def __init__(self, L, B, brand, cta_text):
-        self.L, self.B, self.brand, self.cta = L, B, brand, cta_text
+    def __init__(self, L, B, brand, cta_text, theme):
+        self.L, self.B, self.brand, self.cta, self.th = L, B, brand, cta_text, theme
+        hosts = [c for c in L.CHARS.values() if not c.get("extra")]
+        centers = [c["x"] + L.SPRITE_W // 2 for c in hosts]
+        pad = int(L.SPRITE_W * 0.42)                      # half a character plus some air
+        x0 = max(0, min(centers) - pad)
+        x1 = min(1920, max(centers) + pad)
+        self.crop = (x0, CROP_TOP, x1, CROP_BOTTOM)
         L.story_card = lambda ln: Image.new("RGBA", (2, 2), (0, 0, 0, 0))   # captions are drawn by this wrapper, bigger
         self.R = L.Renderer(B)
         self.cache = {}
@@ -88,32 +98,64 @@ class ReelRenderer:
 
     def _background(self, title):
         L = self.L
-        top, bot = (255, 248, 240), (251, 233, 224)
+        top, bot = self.th["bg_top"], self.th["bg_bot"]
         bg = Image.new("RGB", (VW, VH))
         d = ImageDraw.Draw(bg)
         for y in range(VH):
             t = y / (VH - 1)
             d.line([(0, y), (VW, y)], fill=tuple(int(top[k] + (bot[k] - top[k]) * t) for k in range(3)))
         bg = bg.convert("RGBA")
-        p = L.pill(self.brand, L.BRAND, size=40)
-        bg.paste(p, ((VW - p.width) // 2, 150), p)
+        p = L.pill(self.brand, self.th["main"], size=40)
+        bg.paste(p, ((VW - p.width) // 2, 120), p)
         d = ImageDraw.Draw(bg)
-        f = L.font(78, True)
-        y = 270
-        for ln in L.wrap(title, f, 940)[:3]:
+        for size in (78, 68, 58, 50):                     # the hook title always fits in two lines
+            f = L.font(size, True)
+            lines = L.wrap(title, f, 960)
+            if len(lines) <= 2:
+                break
+        y = 215
+        for ln in lines[:2]:
             d.text((VW / 2, y), ln, font=f, fill=L.INK, anchor="ma")
-            y += 100
-        d.text((VW / 2, 1800), self.brand + "  \u00b7  a new tiny story every day", font=L.font(36, False), fill=L.SOFT, anchor="ma")
+            y += int(size * 1.28)
+        d.text((VW / 2, 1800), self.brand + "  \u00b7  a new tiny story every day", font=L.font(36, False), fill=self.th["dark"], anchor="ma")
         return bg
 
     def _strip(self, land):
-        h = round((CROP[3] - CROP[1]) * STRIP_W / (CROP[2] - CROP[0]))
-        s = land.convert("RGB").crop(CROP).resize((STRIP_W, h), Image.LANCZOS)
-        m = Image.new("L", s.size, 0)
-        ImageDraw.Draw(m).rounded_rectangle((0, 0, s.width - 1, s.height - 1), radius=36, fill=255)
-        out = Image.new("RGBA", s.size, (0, 0, 0, 0))
-        out.paste(s, (0, 0), m)
-        return out
+        c = self.crop
+        h = round((c[3] - c[1]) * STRIP_W / (c[2] - c[0]))
+        s = land.convert("RGB").crop(c).resize((STRIP_W, h), Image.LANCZOS)
+        d = ImageDraw.Draw(s)
+        d.rectangle((0, 0, s.width, 5), fill=self.th["main"])             # thin colored edges top and bottom
+        d.rectangle((0, s.height - 6, s.width, s.height), fill=self.th["main"])
+        return s.convert("RGBA")
+
+    def _card(self, tag, blocks, cw=960, min_h=0, vpad=110):
+        """Same card as the engine's, in this brand's color (blue for French, pink for Japanese)."""
+        L, th = self.L, self.th
+        pad = 52
+        rows = []
+        for text, size, bold, color, gap in blocks:
+            f = L.font(size, bold)
+            ls = L.wrap(text, f, cw - 2 * pad)
+            for k, ln in enumerate(ls):
+                rows.append((ln, f, color, int(size * 1.3) + (gap if k == len(ls) - 1 else 0)))
+        body = sum(r[3] for r in rows)
+        h = max(min_h, body + vpad)
+        size = (cw + 80, h + 80)
+        m = Image.new("L", size, 0)
+        ImageDraw.Draw(m).rounded_rectangle((40, 52, 40 + cw, 52 + h), radius=56, fill=90)
+        sh = Image.new("RGBA", size, (60, 70, 110, 0))
+        sh.putalpha(m.filter(ImageFilter.GaussianBlur(16)))
+        img = Image.alpha_composite(Image.new("RGBA", size, (0, 0, 0, 0)), sh)
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle((40, 40, 40 + cw, 40 + h), radius=56, fill=th["tint"] + (250,), outline=th["main"], width=7)
+        y = 40 + 58 + (h - 58 - 30 - body) / 2
+        for text, f, color, adv in rows:
+            d.text((40 + cw / 2, y), text, font=f, fill=color, anchor="ma")
+            y += adv
+        p = L.pill(tag, th["main"])
+        img.paste(p, (84, 40 - p.height // 2), p)
+        return img
 
     @staticmethod
     def _paste(fr, img, x, y, f=1.0):
@@ -126,10 +168,10 @@ class ReelRenderer:
         L = self.L
         blocks = [(ln["jp"], 70, True, L.INK, 10)]
         if ln.get("romaji"):
-            blocks.append((ln["romaji"], 40, False, L.ROMA, 8))
+            blocks.append((ln["romaji"], 40, False, self.th["dark"], 8))
         if ln.get("en"):
             blocks.append((ln["en"], 50, False, L.SOFT, 0))
-        return L.card(ln.get("tag", ln["speaker"]), L.CHARS[ln["speaker"]]["accent"], blocks, cw=960, min_h=420, vpad=96)
+        return self._card(ln.get("tag", ln["speaker"]), blocks, cw=960, min_h=400, vpad=96)
 
     def _recap(self, fr, seg, tt):
         L = self.L
@@ -140,25 +182,25 @@ class ReelRenderer:
             for v in seg["items"][:shown]:
                 b.append((v["jp"], 58, True, L.INK, 4))
                 if v.get("romaji"):
-                    b.append((v["romaji"], 34, False, L.ROMA, 4))
+                    b.append((v["romaji"], 34, False, self.th["dark"], 4))
                 b.append((v["en"], 40, False, L.SOFT, 22))
-            self.cache[key] = L.card("Remember", L.BRAND, b, cw=960, min_h=700, vpad=110)
+            self.cache[key] = self._card("Remember", b, cw=960, min_h=700, vpad=110)
         c = self.cache[key]
-        self._paste(fr, c, (VW - c.width) // 2, 600, min(1, (tt - seg["start"]) / 0.3))
+        self._paste(fr, c, (VW - c.width) // 2, 560, min(1, (tt - seg["start"]) / 0.3))
 
     def _cta(self, fr, seg, tt, who, mouth, i):
         L = self.L
         if "cta" not in self.cache:
-            self.cache["cta"] = L.card("Follow us", L.BRAND, [(self.cta, 64, True, L.INK, 24),
-                                       (self.brand + "  \u00b7  Small steps. Big dreams.", 38, False, L.SOFT, 0)], cw=960, min_h=520)
+            self.cache["cta"] = self._card("Follow us", [(self.cta, 64, True, L.INK, 24),
+                                       (self.brand + "  \u00b7  Small steps. Big dreams.", 38, False, self.th["dark"], 0)], cw=960, min_h=520)
         c = self.cache["cta"]
-        self._paste(fr, c, (VW - c.width) // 2, 560, min(1, (tt - seg["start"]) / 0.3))
+        self._paste(fr, c, (VW - c.width) // 2, 500, min(1, (tt - seg["start"]) / 0.3))
         try:
             names = [n for n, ch in L.CHARS.items() if not ch.get("extra")][:2]
             for k, nm in enumerate(names):
                 s = L.sprite(nm, int(mouth) if who == nm else 0, ((i + 40 * k) % 72) < 3, 0.62, True)
                 x = VW // 2 - s.width - 20 if k == 0 else VW // 2 + 20
-                fr.paste(s, (x, 1210), s)
+                fr.paste(s, (x, 1190), s)
         except Exception as e:                 # never break a render because of the decoration
             print("cta characters skipped:", e, file=sys.stderr)
 
@@ -207,7 +249,7 @@ def main():
     stem = os.path.splitext(os.path.basename(script))[0]
     with tempfile.TemporaryDirectory() as tmp:
         B = reel_build(L, script, a.rate, a.dummy_audio, tmp, cta)
-        R = ReelRenderer(L, B, brand, cta)
+        R = ReelRenderer(L, B, brand, cta, THEMES[a.engine])
         print(f"Timeline ready: {B['total']:.1f} s, {B['n']} frames, {len(B['segs'])} beats")
         if prev_dir:
             os.makedirs(prev_dir, exist_ok=True)
