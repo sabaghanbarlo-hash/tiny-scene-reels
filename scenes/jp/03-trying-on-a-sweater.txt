@@ -1,0 +1,29 @@
+title: Trying on a Sweater
+scene: store
+
+[story]
+@scene store
+> Mika enters left
+& Alex enters right
+> Mika looks excited
+Mika: このセーター、かわいい！ | This sweater is cute!
+> Hana enters right to center
+Hana: きてみますか。 | Would you like to try it on?
+> Mika changes into a blue sweater
+Mika: はい、きてみます。 | Yes, I'll try it on.
+> Alex looks happy
+Alex: にあうね！ | It suits you!
+Mika: ほんとう？ いくらですか。 | Really? How much is it?
+Hana: さんぜんえんです。 | It's 3,000 yen.
+> Mika buys a bag
+Mika: これを ください！ | I'll take this one, please!
+
+[vocab]
+vocab: きてみますか | Would you like to try it on?
+example: この ふくを きてみますか。 | Would you like to try on this outfit?
+vocab: にあう | It suits you
+example: そのセーター、にあうね。 | That sweater suits you.
+vocab: いくらですか | How much is it?
+example: これは いくらですか。 | How much is this?
+vocab: これを ください | I'll take this one
+example: これを ください。 | This one, please.

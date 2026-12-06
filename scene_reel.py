@@ -9,7 +9,7 @@ with big caption cards under it, then a short recap and a call to action.
     python scene_reel.py fr scenes/fr/01-ice-cream.txt -o output
     python scene_reel.py jp scenes/jp/01-convenience-store.txt --dummy-audio --preview previews
 """
-import argparse, importlib.util, os, subprocess, sys, tempfile
+import argparse, importlib.util, os, re, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -51,7 +51,11 @@ def tighten(L):
 def reel_build(L, path, rate, dummy, tmp, cta_say):
     """Timeline: story (directed, acted) -> recap of the key phrases -> call to action. No long intro."""
     A = L.A
-    meta, story, vocab, _g, _q = L.parse_script(path)
+    text = open(path, encoding="utf-8").read()       # the same script files as the existing Story Reels: ignore their routing headers
+    clean = os.path.join(tmp, "script.txt")
+    with open(clean, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(l for l in text.splitlines() if not re.match(r"^(format|episode|cover)\s*:", l, re.I)) + "\n")
+    meta, story, vocab, _g, _q = L.parse_script(clean)
     ending = meta.get("ending") or []
     tr = L.Track(tmp, rate, dummy)
     segs = []
@@ -89,6 +93,23 @@ def reel_build(L, path, rate, dummy, tmp, cta_say):
             spk[i] = who
     return dict(meta=meta, story=story, vocab=vocab, grammar=[], quiz=[], segs=segs, chapters=[],
                 audio=audio, n=n, total=total, mouth=mouth, spk=spk, stage=stage)
+
+
+def youtube_files(L, B, engine, out_dir, stem, frame):
+    """Title/description in the format upload.py of the YouTube repos reads (first line = title), plus a thumbnail."""
+    lang, tags = ("French", "#Shorts #learnfrench #french #frenchlessons #DELF") if engine == "fr" else \
+                 ("Japanese", "#Shorts #learnjapanese #japanese #nihongo #JLPT")
+    title = B["meta"]["title"]
+    hosts = " and ".join(n for n, c in L.CHARS.items() if not c.get("extra"))
+    lines = [f"{title} | Learn {lang} in 1 minute #Shorts", "",
+             f"{title} \U0001F338 A tiny animated scene with {hosts}: learn {lang} the way people really say it.", ""]
+    for v in B["vocab"][:4]:
+        r = v.get("romaji")
+        lines.append(f"{v['jp']} ({r}) - {v['en']}" if r else f"{v['jp']} - {v['en']}")
+    lines += ["", tags]
+    with open(os.path.join(out_dir, stem + ".description.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    frame.save(os.path.join(out_dir, stem + ".thumbnail.png"), optimize=True)
 
 
 class ReelRenderer:
@@ -164,52 +185,26 @@ class ReelRenderer:
         return ov
 
     def _tall_canvas(self, strip):
-        """Full-screen 9:16 frame: the scene in the middle, its own top and bottom colors softly extended."""
+        """Full-screen 9:16 frame: the scene in the middle; above and below it the scene's own edge color, flat and clean."""
         s = strip.convert("RGB")
         h = s.height
-        top = s.crop((0, 0, s.width, 18)).resize((VW, TALL_Y)).filter(ImageFilter.GaussianBlur(28))
-        bot_h = VH - TALL_Y - h
-        bot = s.crop((0, h - 18, s.width, h)).resize((VW, bot_h)).filter(ImageFilter.GaussianBlur(28))
-        cv = Image.new("RGB", (VW, VH))
-        cv.paste(top, (0, 0))
-        cv.paste(bot, (0, TALL_Y + h))
-        cv.paste(s, (0, TALL_Y))
+
+        def edge(y0, y1):
+            return s.crop((0, y0, s.width, y1)).resize((1, 1), Image.BOX).getpixel((0, 0))
+
+        cv = Image.new("RGB", (VW, VH), edge(h - 12, h))
+        ImageDraw.Draw(cv).rectangle((0, 0, VW, TALL_Y + 1), fill=edge(0, 12))
+        mask = self.cache.get(("mask", h))
+        if mask is None:                                   # short soft fade so the seam cannot be seen
+            mask = Image.new("L", (VW, h), 255)
+            md = ImageDraw.Draw(mask)
+            for k in range(70):
+                a = int(255 * (k + 1) / 70)
+                md.line([(0, k), (VW, k)], fill=a)
+                md.line([(0, h - 1 - k), (VW, h - 1 - k)], fill=a)
+            self.cache[("mask", h)] = mask
+        cv.paste(s, (0, TALL_Y), mask)
         return cv.convert("RGBA")
-
-    def _card(self, tag, blocks, cw=960, min_h=0, vpad=110):
-        """Same card as the engine's, in this brand's color (blue for French, pink for Japanese)."""
-        L, th = self.L, self.th
-        pad = 52
-        rows = []
-        for text, size, bold, color, gap in blocks:
-            f = L.font(size, bold)
-            ls = L.wrap(text, f, cw - 2 * pad)
-            for k, ln in enumerate(ls):
-                rows.append((ln, f, color, int(size * 1.3) + (gap if k == len(ls) - 1 else 0)))
-        body = sum(r[3] for r in rows)
-        h = max(min_h, body + vpad)
-        size = (cw + 80, h + 80)
-        m = Image.new("L", size, 0)
-        ImageDraw.Draw(m).rounded_rectangle((40, 52, 40 + cw, 52 + h), radius=56, fill=90)
-        sh = Image.new("RGBA", size, (60, 70, 110, 0))
-        sh.putalpha(m.filter(ImageFilter.GaussianBlur(16)))
-        img = Image.alpha_composite(Image.new("RGBA", size, (0, 0, 0, 0)), sh)
-        d = ImageDraw.Draw(img)
-        d.rounded_rectangle((40, 40, 40 + cw, 40 + h), radius=56, fill=th["tint"] + (250,), outline=th["main"], width=7)
-        y = 40 + 58 + (h - 58 - 30 - body) / 2
-        for text, f, color, adv in rows:
-            d.text((40 + cw / 2, y), text, font=f, fill=color, anchor="ma")
-            y += adv
-        p = L.pill(tag, th["main"])
-        img.paste(p, (84, 40 - p.height // 2), p)
-        return img
-
-    @staticmethod
-    def _paste(fr, img, x, y, f=1.0):
-        if f < 1:
-            img = img.copy()
-            img.putalpha(img.getchannel("A").point(lambda v: int(v * f)))
-        fr.paste(img, (x, y), img)
 
     def _line_card(self, ln):
         L = self.L
@@ -289,9 +284,11 @@ def main():
     ap.add_argument("--rate", default="-12%", help="speech speed of the characters, e.g. -12%% (slower)")
     ap.add_argument("--dummy-audio", action="store_true", help="skip the voices (for quick checks)")
     ap.add_argument("--preview", metavar="DIR", help="save a few PNG frames and exit (no video)")
+    ap.add_argument("--check", action="store_true", help="only check that the script plays (silent, one frame); exit 1 with an error if not")
+    ap.add_argument("--youtube", action="store_true", help="also write <name>.description.txt and <name>.thumbnail.png for upload.py")
     ap.add_argument("--cta", help="call-to-action text on the last screen (also spoken)")
     ap.add_argument("--brand", help="brand name shown at the top")
-    ap.add_argument("--layout", choices=["wide", "tall"], default="wide",
+    ap.add_argument("--layout", choices=["wide", "tall"], default="tall",
                     help="wide = scene strip with cream space (version 1); tall = full-screen look, bigger characters (version 2)")
     a = ap.parse_args()
     script, out_dir = os.path.abspath(a.script), os.path.abspath(a.out)
@@ -301,10 +298,20 @@ def main():
     L = load_engine(a.engine)
     if a.layout == "tall":
         tighten(L)
-    stem = os.path.splitext(os.path.basename(script))[0] + ("-tall" if a.layout == "tall" else "")
+    stem = os.path.splitext(os.path.basename(script))[0]
     with tempfile.TemporaryDirectory() as tmp:
-        B = reel_build(L, script, a.rate, a.dummy_audio, tmp, cta)
-        R = ReelRenderer(L, B, brand, cta, THEMES[a.engine], tall=(a.layout == "tall"))
+        try:
+            B = reel_build(L, script, a.rate, a.dummy_audio or a.check, tmp, cta)
+            R = ReelRenderer(L, B, brand, cta, THEMES[a.engine], tall=(a.layout == "tall"))
+            if a.check:
+                first = next((x["start"] for x in B["segs"] if x["kind"] == "story"), 0.5)
+                R.frame(min(int((first + 0.9) * L.FPS), B["n"] - 1))
+                print(f"Script OK: {B['meta']['title']} ({B['total']:.0f} s, {len(B['segs'])} beats)")
+                return
+        except Exception as e:
+            msg = f"{os.path.basename(script)}: {type(e).__name__}: {e}".replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+            print("::error title=Scene script problem::" + msg)
+            sys.exit(1)
         print(f"Timeline ready: {B['total']:.1f} s, {B['n']} frames, {len(B['segs'])} beats")
         if prev_dir:
             os.makedirs(prev_dir, exist_ok=True)
@@ -336,7 +343,11 @@ def main():
             p.stdin.write(R.frame(i).tobytes())
         p.stdin.close()
         p.wait()
-        R.frame(min(int(1.5 * L.FPS), B["n"] - 1)).save(os.path.join(out_dir, stem + ".cover.png"))
+        cover = R.frame(min(int(1.5 * L.FPS), B["n"] - 1))
+        cover.save(os.path.join(out_dir, stem + ".cover.png"))
+        cover.save(os.path.join(out_dir, stem + ".jpg"), quality=92)
+        if a.youtube:
+            youtube_files(L, B, a.engine, out_dir, stem, cover)
         print(f"Wrote {mp4} ({B['total']:.1f} s, {VW}x{VH})")
 
 

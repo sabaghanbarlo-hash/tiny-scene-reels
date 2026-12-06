@@ -1,0 +1,29 @@
+title: At the Sushi Restaurant
+scene: sushi
+
+[story]
+@scene sushi
+> Mika enters left
+& Alex enters right
+> Mika looks excited
+Mika: おすしが たくさん ある！ | There is so much sushi!
+> Alex points
+Alex: どれが すき？ | Which one do you like?
+> Mika eats sushi
+Mika: いただきます！ | Let's eat!
+Mika: サーモンが いちばん すき。 | Salmon is my favorite.
+> Alex eats sushi
+Alex: ぼくは たまごが すき。 | I like the egg one.
+> Alex holds a mug
+> Alex drinks
+Alex: おちゃも おいしい。 | The tea is delicious too.
+
+[vocab]
+vocab: たくさん ある | There is a lot
+example: ここは おすしが たくさん ある。 | There is a lot of sushi here.
+vocab: どれが すき？ | Which one do you like?
+example: どれが すきですか。 | Which one do you like?
+vocab: いちばん すき | My favorite
+example: これが いちばん すき。 | This is my favorite.
+vocab: おちゃ | Tea
+example: おちゃを のみます。 | I drink tea.

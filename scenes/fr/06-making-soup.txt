@@ -1,0 +1,29 @@
+title: Making Soup at Home
+scene: kitchen
+
+[story]
+@scene kitchen
+> Marinette enters left
+& Adrien enters right
+> Marinette looks happy
+Marinette: On fait une soupe ce soir ? | Shall we make a soup tonight?
+> Adrien nods
+Adrien: Oui, avec des carottes ! | Yes, with carrots!
+> Marinette chops carrots for 6
+Marinette: Je coupe les carottes. | I'm cutting the carrots.
+> Adrien stirs the soup for 6
+Adrien: Moi, je mélange la soupe. | Me, I'm stirring the soup.
+> Marinette looks excited
+Marinette: Ça sent bon ! | It smells good!
+> Adrien eats soup
+Adrien: Mmm, c'est prêt ! À table ! | Mmm, it's ready! Dinner time!
+
+[vocab]
+vocab: On fait une soupe ? | Shall we make a soup? | ohn fay tün SOOP
+example: Ce soir, on fait une soupe ? | Tonight, shall we make a soup?
+vocab: Je coupe les carottes | I cut the carrots | zhuh KOOP lay ka-ROT
+example: Je coupe les oignons. | I cut the onions.
+vocab: Ça sent bon ! | It smells good! | sa sahn BOHN
+example: Ça sent très bon ici ! | It smells really good here!
+vocab: À table ! | Dinner time! | a TABL
+example: À table, c'est prêt ! | Dinner time, it's ready!

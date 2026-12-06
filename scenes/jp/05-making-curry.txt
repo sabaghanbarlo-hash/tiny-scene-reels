@@ -1,0 +1,29 @@
+title: Making Curry at Home
+scene: kitchen
+
+[story]
+@scene kitchen
+> Mika enters left
+& Alex enters right
+> Mika looks happy
+Mika: きょうは カレーを つくろう！ | Let's make curry today!
+> Alex nods
+Alex: いいね！ にんじんを きるよ。 | Good idea! I'll cut the carrots.
+> Alex chops carrots for 6
+Alex: きる きる きる。 | Chop, chop, chop.
+> Mika stirs the curry for 6
+Mika: わたしは なべを まぜるね。 | I'll stir the pot.
+> Mika looks excited
+Mika: いい においが する！ | It smells good!
+> Alex eats curry
+Alex: できた！ いただきます！ | It's done! Let's eat!
+
+[vocab]
+vocab: カレーを つくろう | Let's make curry
+example: こんばん カレーを つくろう。 | Let's make curry tonight.
+vocab: にんじんを きる | Cut the carrots
+example: にんじんを きります。 | I cut the carrots.
+vocab: まぜる | To stir
+example: なべを まぜます。 | I stir the pot.
+vocab: いい においが する | It smells good
+example: いい においが するね。 | It smells good, doesn't it?

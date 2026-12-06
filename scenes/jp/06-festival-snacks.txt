@@ -1,0 +1,29 @@
+title: Snacks at the Festival
+scene: amusement park
+
+[story]
+@scene amusement park
+> Mika enters left
+& Alex enters right
+> Mika looks excited
+Mika: わあ、おまつりだ！ | Wow, it's a festival!
+> Alex points
+Alex: あそこに わたあめが ある！ | There's cotton candy over there!
+> Mika buys cotton candy
+Mika: わたあめを ください！ | Cotton candy, please!
+> Mika eats cotton candy
+Mika: あまい！ おいしい！ | Sweet! Delicious!
+> Alex buys ice cream
+Alex: ぼくは アイスクリーム。 | I'll have ice cream.
+> Alex eats ice cream
+Alex: つめたくて おいしい！ | Cold and delicious!
+
+[vocab]
+vocab: わたあめ | Cotton candy
+example: わたあめを かいます。 | I buy cotton candy.
+vocab: あまい | Sweet
+example: この おかしは あまい。 | This snack is sweet.
+vocab: つめたい | Cold
+example: アイスは つめたい。 | Ice cream is cold.
+vocab: ください | Please give me
+example: アイスを ください。 | Ice cream, please.

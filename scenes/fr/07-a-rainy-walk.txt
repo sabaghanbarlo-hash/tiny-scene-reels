@@ -1,0 +1,28 @@
+title: A Rainy Walk
+scene: street
+
+[story]
+@scene street
+> Marinette enters left
+& Adrien enters right
+> Marinette looks worried
+Marinette: Oh non, il pleut ! | Oh no, it's raining!
+> Adrien shrugs
+Adrien: Tu as un parapluie ? | Do you have an umbrella?
+> Marinette opens the umbrella
+Marinette: Oui, le voilà ! | Yes, here it is!
+> Marinette looks happy
+Marinette: Viens sous mon parapluie. | Come under my umbrella.
+> Adrien walks to next to Marinette
+Adrien: Merci, c'est gentil ! | Thanks, that's kind!
+Marinette: Il fait froid, mais c'est joli. | It's cold, but it's pretty.
+
+[vocab]
+vocab: Il pleut | It's raining | eel PLUH
+example: Il pleut beaucoup aujourd'hui. | It's raining a lot today.
+vocab: Tu as un parapluie ? | Do you have an umbrella? | tü a uhn pa-ra-PLWEE
+example: Tu as un parapluie, Adrien ? | Do you have an umbrella, Adrien?
+vocab: Viens sous mon parapluie | Come under my umbrella | vyan soo mohn pa-ra-PLWEE
+example: Viens, c'est par ici. | Come, it's this way.
+vocab: C'est gentil ! | That's kind! | say zhahn-TEE
+example: Merci, c'est très gentil ! | Thanks, that's very kind!

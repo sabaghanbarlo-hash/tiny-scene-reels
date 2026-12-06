@@ -1,0 +1,30 @@
+title: A Picnic in the Park
+scene: park
+
+[story]
+@scene park
+> Marinette enters left
+& Adrien enters right
+> Marinette holds a bag
+Marinette: Tu as faim ? | Are you hungry?
+> Adrien looks happy
+Adrien: Oui, j'ai très faim ! | Yes, I'm very hungry!
+> Marinette eats a sandwich
+Marinette: Voilà un sandwich pour toi. | Here is a sandwich for you.
+> Adrien eats a sandwich
+Adrien: Merci ! Il est délicieux. | Thanks! It's delicious.
+> Marinette holds a drink
+Marinette: Tu as soif ? | Are you thirsty?
+Adrien: Oui, un peu. | Yes, a little.
+> Adrien drinks
+Adrien: Ah, ça fait du bien ! | Ah, that feels good!
+
+[vocab]
+vocab: Tu as faim ? | Are you hungry? | tü a FAHN
+example: Tu as faim, Marie ? | Are you hungry, Marie?
+vocab: J'ai très faim | I'm very hungry | zhay tray FAHN
+example: J'ai très faim ce soir. | I'm very hungry tonight.
+vocab: Tu as soif ? | Are you thirsty? | tü a SWAF
+example: Tu as soif, Paul ? | Are you thirsty, Paul?
+vocab: Ça fait du bien | That feels good | sa fay dü BYAN
+example: Ça fait du bien, merci. | That feels good, thanks.

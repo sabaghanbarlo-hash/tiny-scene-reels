@@ -1,0 +1,30 @@
+title: Trying on a Scarf
+scene: store
+
+[story]
+@scene store
+> Marinette enters left
+& Adrien enters right
+> Marinette looks excited
+Marinette: Regarde cette écharpe ! | Look at this scarf!
+> Camille enters right to center
+Camille: Vous voulez l'essayer ? | Would you like to try it on?
+> Marinette puts on a red scarf
+Marinette: Oui, je voudrais l'essayer. | Yes, I would like to try it on.
+> Adrien smiles
+Adrien: Elle te va très bien ! | It looks great on you!
+> Marinette looks happy
+Marinette: Elle est jolie, non ? | It's pretty, isn't it?
+Camille: Elle coûte vingt euros. | It costs twenty euros.
+> Marinette buys a bag
+Marinette: Je la prends ! | I'll take it!
+
+[vocab]
+vocab: Vous voulez l'essayer ? | Would you like to try it on? | voo voo-LAY lay-say-YAY
+example: Cette écharpe, vous voulez l'essayer ? | This scarf, would you like to try it on?
+vocab: Elle te va très bien | It looks great on you | el tuh va tray BYAN
+example: Ce manteau te va très bien. | This coat looks great on you.
+vocab: Elle coûte... | It costs... | el KOOT
+example: Elle coûte vingt euros. | It costs twenty euros.
+vocab: Je la prends ! | I'll take it! | zhuh la PRAHN
+example: Elle est belle, je la prends ! | It's beautiful, I'll take it!

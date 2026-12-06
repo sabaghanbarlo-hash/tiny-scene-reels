@@ -1,0 +1,41 @@
+name: Check scene scripts (no video)
+
+on:
+  workflow_dispatch:
+    inputs:
+      pattern:
+        description: "Scripts to check, e.g. scenes/fr/*.txt or scenes/*/*.txt"
+        required: false
+        default: "scenes/*/*.txt"
+  push:
+    paths:
+      - "scenes/**"
+      - "scene_reel.py"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PATTERN: ${{ github.event.inputs.pattern || 'scenes/*/*.txt' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y fonts-noto-core fonts-noto-cjk fonts-dejavu-core fonts-liberation
+          pip install -r fr/requirements.txt
+          pip install -r jp/requirements.txt
+      - name: Check every script (silent audio, one frame each)
+        run: |
+          fail=0
+          for f in $PATTERN; do
+            eng=$(basename "$(dirname "$f")")
+            python scene_reel.py "$eng" "$f" --check || fail=1
+          done
+          exit $fail

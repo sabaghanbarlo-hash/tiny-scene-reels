@@ -1,0 +1,30 @@
+title: A Day at the Zoo
+scene: zoo
+
+[story]
+@scene zoo
+> Marinette enters left
+& Adrien enters right
+> Marinette looks excited
+Marinette: Regarde, un éléphant ! | Look, an elephant!
+> Adrien points
+Adrien: Il est très grand ! | He is very big!
+> Marinette buys popcorn
+Marinette: Tu veux du pop-corn ? | Do you want some popcorn?
+> Marinette eats popcorn
+> Adrien eats popcorn
+Adrien: Oui, merci ! J'adore le pop-corn. | Yes, thanks! I love popcorn.
+> Marinette laughs
+Marinette: Et là, une girafe ! | And there, a giraffe!
+> Adrien looks surprised
+Adrien: Elle est vraiment très haute ! | She is really very tall!
+
+[vocab]
+vocab: Regarde, un éléphant ! | Look, an elephant! | ruh-GARD uhn ay-lay-FAHN
+example: Regarde, un éléphant gris ! | Look, a grey elephant!
+vocab: Il est très grand | He is very big | eel ay tray GRAHN
+example: Cet animal est très grand. | This animal is very big.
+vocab: Tu veux du pop-corn ? | Do you want some popcorn? | tü vuh dü pop-KORN
+example: Tu veux du pop-corn ou une glace ? | Do you want popcorn or an ice cream?
+vocab: J'adore ça ! | I love it! | zha-DOR sa
+example: J'adore le zoo ! | I love the zoo!

@@ -1,0 +1,30 @@
+title: Tea at the Cafe
+scene: cafe
+
+[story]
+@scene cafe
+> Mika enters left
+& Alex enters right
+> Mika looks happy
+Mika: さむいね。 あたたかい おちゃを のもう。 | It's cold. Let's have some warm tea.
+> Hana enters right to center
+Hana: なにに しますか。 | What would you like?
+> Alex thinks
+Alex: おちゃを ふたつ おねがいします。 | Two teas, please.
+Hana: はい、どうぞ。 あつい ですよ。 | Here you are. It's hot.
+> Mika holds a mug
+> Mika drinks
+Mika: あつい！ でも おいしい。 | Hot! But delicious.
+> Alex holds a mug
+> Alex drinks
+Alex: ほっとする ね。 | It's relaxing.
+
+[vocab]
+vocab: なにに しますか | What would you like?
+example: おのみものは なにに しますか。 | What would you like to drink?
+vocab: おねがいします | Please
+example: おちゃを おねがいします。 | Tea, please.
+vocab: どうぞ | Here you are
+example: はい、どうぞ。 | Here you are.
+vocab: あつい | Hot
+example: おちゃは あつい。 | The tea is hot.

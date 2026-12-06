@@ -1,0 +1,28 @@
+title: A Rainy Day
+scene: street
+
+[story]
+@scene street
+> Mika enters left
+& Alex enters right
+> Mika looks worried
+Mika: あ、あめが ふって きた！ | Oh, it has started to rain!
+> Alex shrugs
+Alex: かさ、ある？ | Do you have an umbrella?
+> Mika opens the umbrella
+Mika: うん、あるよ。 | Yes, I do.
+> Mika looks happy
+Mika: いっしょに はいろう。 | Let's share it.
+> Alex walks to next to Mika
+Alex: ありがとう、たすかった！ | Thanks, you saved me!
+Mika: あめの おとも いいね。 | The sound of rain is nice too.
+
+[vocab]
+vocab: あめが ふって きた | It started to rain
+example: あめが ふって きた。 | It started to rain.
+vocab: かさ、ある？ | Do you have an umbrella?
+example: かさ、ありますか。 | Do you have an umbrella?
+vocab: いっしょに はいろう | Let's share it
+example: いっしょに はいろう。 | Let's get under it together.
+vocab: たすかった | You saved me
+example: ありがとう、たすかった。 | Thanks, you saved me.

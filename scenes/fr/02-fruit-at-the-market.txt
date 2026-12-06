@@ -1,0 +1,33 @@
+title: Buying Fruit at the Market
+scene: market
+
+[story]
+@scene market
+> Marinette enters left
+& Adrien enters right
+> Marinette looks happy
+Marinette: Quel beau marché ! | What a beautiful market!
+> Pierre enters right to center
+Pierre: Bonjour ! Vous désirez ? | Hello! What would you like?
+> Marinette points
+Marinette: Je voudrais des pommes, s'il vous plaît. | I would like some apples, please.
+Pierre: Combien ? | How many?
+> Marinette holds a bag
+Marinette: Un kilo, s'il vous plaît. | One kilo, please.
+> Adrien looks curious
+Adrien: C'est combien ? | How much is it?
+Pierre: Trois euros. | Three euros.
+> Marinette eats an apple
+Marinette: Mmm, elles sont délicieuses ! | Mmm, they are delicious!
+> Adrien eats an apple
+Adrien: Oui, très bonnes ! | Yes, very good!
+
+[vocab]
+vocab: Vous désirez ? | What would you like? | voo day-zee-RAY
+example: Bonjour, vous désirez ? | Hello, what would you like?
+vocab: Je voudrais... | I would like... | zhuh voo-DRAY
+example: Je voudrais des pommes. | I would like some apples.
+vocab: Un kilo de... | A kilo of... | uhn kee-LOH duh
+example: Un kilo de pommes. | A kilo of apples.
+vocab: C'est combien ? | How much is it? | say kohm-BYAN
+example: C'est combien, les pommes ? | How much are the apples?

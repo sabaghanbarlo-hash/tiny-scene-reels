@@ -1,0 +1,31 @@
+title: At the Ramen Shop
+scene: restaurant
+
+[story]
+@scene restaurant
+> Mika enters left
+& Alex enters right
+> Mika looks happy
+Mika: おなかが すいたね。 | I'm hungry, aren't you?
+> Hana enters right to center
+Hana: いらっしゃいませ。 | Welcome.
+> Alex looks excited
+Alex: ラーメンを ふたつ ください。 | Two bowls of ramen, please.
+Hana: はい、すこし おまちください。 | Yes, please wait a moment.
+> Hana exits right
+> Mika eats ramen
+Mika: いただきます！ | Let's eat!
+> Alex eats ramen
+Alex: あつい！ でも おいしい！ | Hot! But delicious!
+> Mika looks happy
+Mika: ごちそうさまでした。 | Thanks for the meal.
+
+[vocab]
+vocab: ラーメンを ください | Ramen, please
+example: ラーメンを ふたつ ください。 | Two ramen, please.
+vocab: いただきます | Let's eat (before a meal)
+example: みんなで いただきます。 | Let's all eat.
+vocab: おいしい | Delicious
+example: このラーメンは おいしい。 | This ramen is delicious.
+vocab: ごちそうさまでした | Thanks for the meal
+example: ごちそうさまでした。 | Thank you for the meal.

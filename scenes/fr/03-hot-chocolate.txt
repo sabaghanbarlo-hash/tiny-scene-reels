@@ -1,0 +1,31 @@
+title: Hot Chocolate at the Café
+scene: cafe
+
+[story]
+@scene cafe
+> Marinette enters left
+& Adrien enters right
+> Marinette looks happy
+Marinette: Il fait froid aujourd'hui ! | It's cold today!
+> Camille enters right to center
+Camille: Bonjour ! Qu'est-ce que vous prenez ? | Hello! What will you have?
+> Adrien thinks
+Adrien: Un chocolat chaud, s'il vous plaît. | A hot chocolate, please.
+> Marinette holds a mug
+Marinette: Pour moi aussi, merci. | For me too, thank you.
+Camille: Voilà ! Attention, c'est chaud ! | Here you go! Careful, it's hot!
+> Marinette drinks
+Marinette: Mmm, c'est très bon ! | Mmm, it's very good!
+> Adrien holds a mug
+> Adrien drinks
+Adrien: Ça réchauffe ! | It warms you up!
+
+[vocab]
+vocab: Qu'est-ce que vous prenez ? | What will you have? | kess-kuh voo pruh-NAY
+example: Bonjour, qu'est-ce que vous prenez ? | Hello, what will you have?
+vocab: Un chocolat chaud | A hot chocolate | uhn sho-ko-LA SHOH
+example: Un chocolat chaud, s'il vous plaît. | A hot chocolate, please.
+vocab: Attention, c'est chaud ! | Careful, it's hot! | a-tahn-SYOHN say SHOH
+example: Attention, le café est chaud ! | Careful, the coffee is hot!
+vocab: Ça réchauffe ! | It warms you up! | sa ray-SHOHF
+example: Ça réchauffe, un chocolat ! | A hot chocolate warms you up!
