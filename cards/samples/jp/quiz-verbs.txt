@@ -1,0 +1,23 @@
+title: 4 everyday verbs. Can you get 4/4?
+format: card
+type: quiz
+
+q: To eat | 🍙
+choice: ならべる | naraberu | to line up
+choice: しゃべる | shaberu | to chat
+answer: 食べる | たべる | taberu | to eat
+
+q: To drink | 🥤
+choice: すむ | sumu | to live
+choice: よむ | yomu | to read
+answer: 飲む | のむ | nomu | to drink
+
+q: To go | 🚃
+choice: いう | iu | to say
+choice: いる | iru | to be
+answer: 行く | いく | iku | to go
+
+q: To see | 👀
+choice: きる | kiru | to wear
+choice: ある | aru | to exist
+answer: 見る | みる | miru | to see

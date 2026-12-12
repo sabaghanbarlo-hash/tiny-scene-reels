@@ -1,0 +1,53 @@
+name: Card reels and posts
+
+on:
+  workflow_dispatch:
+    inputs:
+      engine:
+        description: jp or fr
+        default: jp
+      script:
+        description: Script path in this repo (cards/samples/jp/kanji-iwa.txt or cards/posts/jp/adventure-words.txt)
+        default: cards/samples/jp/kanji-iwa.txt
+  push:
+    paths:
+      - 'cards/**'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-cjk fonts-noto-color-emoji
+      - run: pip install pillow numpy
+      - name: Check every sample with the stand-in engine
+        run: |
+          for f in cards/samples/jp/*.txt; do python cards/card_reel.py jp "$f" --check --mock; done
+          for f in cards/samples/fr/*.txt; do python cards/card_reel.py fr "$f" --check --mock; done
+          for f in cards/posts/jp/*.txt; do python cards/card_post.py jp "$f" --check --mock; done
+
+  render:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-cjk fonts-noto-color-emoji
+      - run: pip install -r ${{ inputs.engine }}/requirements.txt
+      - name: Render with the real engine and voices
+        run: |
+          f='${{ inputs.script }}'
+          if grep -q '^format: *post' "$f"; then
+            python cards/card_post.py ${{ inputs.engine }} "$f" -o out
+          else
+            python cards/card_reel.py ${{ inputs.engine }} "$f" -o out
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: card-output
+          path: out

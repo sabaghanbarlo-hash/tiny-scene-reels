@@ -1,0 +1,9 @@
+title: Apple + of + earth = which French word?
+format: card
+type: compound
+
+part: pomme | | | apple
+part: de | | | of
+part: terre | | | earth
+result: pomme de terre | | | potato
+tip: A potato is literally an apple of the earth.

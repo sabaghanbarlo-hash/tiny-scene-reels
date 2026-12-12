@@ -1,0 +1,24 @@
+title: 4 ways to feel in French. Can you get 4/4?
+format: card
+type: quiz
+ask: How do you say {q} in French?
+
+q: I'm hungry | 🍽️
+choice: J'ai chaud | | I'm hot
+choice: J'ai peur | | I'm scared
+answer: J'ai faim | | I'm hungry
+
+q: I'm thirsty | 🥤
+choice: J'ai froid | | I'm cold
+choice: J'ai sommeil | | I'm sleepy
+answer: J'ai soif | | I'm thirsty
+
+q: I'm cold | 🥶
+choice: J'ai chaud | | I'm hot
+choice: J'ai faim | | I'm hungry
+answer: J'ai froid | | I'm cold
+
+q: I'm sleepy | 😴
+choice: J'ai soif | | I'm thirsty
+choice: J'ai peur | | I'm scared
+answer: J'ai sommeil | | I'm sleepy

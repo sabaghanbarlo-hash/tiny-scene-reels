@@ -1,0 +1,8 @@
+title: A mountain + a stone = which kanji?
+format: card
+type: compound
+
+part: 山 | やま | yama | mountain
+part: 石 | いし | ishi | stone
+result: 岩 | いわ | iwa | rock
+tip: A mountain made of stone.

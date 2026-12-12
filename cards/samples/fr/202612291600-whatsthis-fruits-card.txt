@@ -1,0 +1,10 @@
+title: What's this? Fruits in French
+format: card
+type: thisis
+prompt: C'est quoi ? | | | What's this?
+
+item: 🍎 | une pomme | | an apple
+item: 🍌 | une banane | | a banana
+item: 🍓 | une fraise | | a strawberry
+item: 🍊 | une orange | | an orange
+item: 🍋 | un citron | | a lemon

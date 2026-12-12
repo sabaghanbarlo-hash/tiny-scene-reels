@@ -1,0 +1,13 @@
+title: Japanese words from One Piece
+format: post
+theme: adventure
+cast: pirate
+kicker: Japanese words from
+heading: One Piece
+
+word: 海 | うみ | umi | sea | 🌊
+word: 船 | ふね | fune | ship | ⛵
+word: 海賊 | かいぞく | kaizoku | pirate | 🏴‍☠️
+word: 宝 | たから | takara | treasure | 💎
+word: 冒険 | ぼうけん | bouken | adventure | 🗺️
+word: 自由 | じゆう | jiyuu | freedom | 🕊️
