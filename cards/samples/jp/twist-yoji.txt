@@ -1,0 +1,9 @@
+title: Four o'clock in Japanese. The logical guess is wrong!
+format: card
+type: twist
+
+guess: 四時 | よんじ | yonji | four o'clock
+real: 四時 | よじ | yoji | four o'clock
+why: With o'clock, the "n" sound drops out.
+also: 七時 | しちじ | shichiji | seven o'clock
+also: 九時 | くじ | kuji | nine o'clock

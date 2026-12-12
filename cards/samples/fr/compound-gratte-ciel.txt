@@ -1,0 +1,8 @@
+title: Scratch + sky = which French word?
+format: card
+type: compound
+
+part: gratte | | | scratches
+part: ciel | | | sky
+result: gratte-ciel | | | skyscraper
+tip: A building so tall it scratches the sky.

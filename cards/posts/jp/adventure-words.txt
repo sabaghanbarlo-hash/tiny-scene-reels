@@ -1,0 +1,12 @@
+title: Japanese words from adventure anime
+format: post
+theme: adventure
+kicker: Japanese words from
+heading: Adventure Anime
+
+word: 旅 | たび | tabi | journey | 🧭
+word: 仲間 | なかま | nakama | companions | 🤝
+word: 勇気 | ゆうき | yuuki | courage | 🔥
+word: 夢 | ゆめ | yume | dream | 🌠
+word: 約束 | やくそく | yakusoku | promise | 🤙
+word: 力 | ちから | chikara | strength | 💪

@@ -1,0 +1,11 @@
+title: What's this? Drinks in Japanese
+format: card
+type: thisis
+prompt: これは なに？ | kore wa nani? | What's this?
+
+item: 💧 | みず | mizu | water
+item: 🍵 | おちゃ | ocha | tea
+item: ☕ | コーヒー | koohii | coffee
+item: 🥛 | ぎゅうにゅう | gyuunyuu | milk
+item: 🍺 | ビール | biiru | beer
+item: 🧃 | ジュース | juusu | juice
