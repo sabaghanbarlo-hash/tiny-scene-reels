@@ -12,6 +12,7 @@ marks, genre themes like adventure / sports / school / ninja) but the characters
 Script (key: value lines):
     title: Japanese words from adventure anime
     format: post
+    cast: ninja               # optional costume on the two hosts: ninja | pirate
     theme: adventure          # adventure sports school ninja cooking magic detective mecha | bakery fairytale seaside daily
     kicker: Japanese words from
     heading: Adventure anime
@@ -69,6 +70,27 @@ def motif_layer(kind, color, w, h):
     return lay
 
 
+def dress(im, cast):
+    """Genre costume drawn on top of a host sprite (a plain cloth headband / a bandana): original, no real character's look."""
+    if not cast:
+        return im
+    im = im.copy()
+    d = ImageDraw.Draw(im)
+    k = im.width / 560.0
+    if cast == "ninja":
+        d.rounded_rectangle((118 * k, 200 * k, 442 * k, 246 * k), radius=int(16 * k), fill=(48, 66, 128))
+        d.line([(130 * k, 223 * k), (430 * k, 223 * k)], fill=(120, 140, 200), width=max(1, int(3 * k)))
+        d.polygon([(440 * k, 212 * k), (505 * k, 190 * k), (490 * k, 232 * k)], fill=(48, 66, 128))
+        d.polygon([(440 * k, 226 * k), (500 * k, 262 * k), (470 * k, 240 * k)], fill=(38, 54, 108))
+    elif cast == "pirate":
+        d.rounded_rectangle((118 * k, 168 * k, 442 * k, 232 * k), radius=int(22 * k), fill=(204, 52, 62))
+        for x in (170, 235, 300, 365):
+            d.ellipse(((x - 7) * k, 192 * k, (x + 7) * k, 206 * k), fill=(255, 255, 255))
+        d.ellipse((412 * k, 190 * k, 468 * k, 246 * k), fill=(204, 52, 62))
+        d.polygon([(450 * k, 236 * k), (484 * k, 292 * k), (440 * k, 262 * k)], fill=(170, 40, 50))
+    return im
+
+
 class Post:
     def __init__(self, L, key, pairs, brand):
         self.L, self.key, self.brand = L, key, brand
@@ -83,6 +105,9 @@ class Post:
         if accent:
             self.th["main"] = accent
             self.th["dark"] = tuple(int(x * 0.72) for x in accent)
+        self.cast = (first(pairs, "cast") or "").lower()
+        if self.cast not in ("", "ninja", "pirate"):
+            raise ScriptError("cast must be empty, ninja or pirate")
         self.title = first(pairs, "title") or "Words"
         self.kicker = first(pairs, "kicker") or (BRANDS.get(key, BRANDS["jp"])["lang"] + " words from")
         self.heading = first(pairs, "heading") or self.title
@@ -122,7 +147,7 @@ class Post:
 
     def host(self, idx, out, mouth=2):
         nm = self.hosts[idx % len(self.hosts)]
-        return self.L.sprite(nm, mouth, False, out, True)
+        return dress(self.L.sprite(nm, mouth, False, out, True), self.cast)
 
     def deco_row(self, im, y, size=84):
         em = [c for c in re.findall(r"[\U0001F300-\U0001FAFF☀-➿][️]?", self.deco)]

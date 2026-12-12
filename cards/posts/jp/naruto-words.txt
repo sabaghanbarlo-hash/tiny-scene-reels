@@ -1,0 +1,13 @@
+title: Japanese words from Naruto
+format: post
+theme: ninja
+cast: ninja
+kicker: Japanese words from
+heading: Naruto
+
+word: 忍者 | にんじゃ | ninja | ninja | 🥷
+word: 里 | さと | sato | village | 🏘️
+word: 修行 | しゅぎょう | shugyou | training | 💪
+word: 仲間 | なかま | nakama | comrades | 🤝
+word: 夢 | ゆめ | yume | dream | 🌠
+word: 諦めない | あきらめない | akiramenai | never give up | 🔥
