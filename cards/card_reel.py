@@ -751,6 +751,7 @@ def main():
     ap.add_argument("--mock", action="store_true", help="use the built-in stand-in engine (layout tests, no real voices)")
     ap.add_argument("--cta", help="call-to-action text spoken at the end")
     ap.add_argument("--brand", help="brand name shown at the top")
+    ap.add_argument("--cover-png", action="store_true", help="also write NAME.cover.png (the French queue expects it)")
     a = ap.parse_args()
     script, out_dir = os.path.abspath(a.script), os.path.abspath(a.out)
     prev_dir = os.path.abspath(a.preview) if a.preview else None
@@ -792,7 +793,10 @@ def main():
         if p.wait() != 0:
             gh_error("Card renderer problem", f"ffmpeg failed for {stem}")
             sys.exit(1)
-        frame(ctx, B, min(int(cover_time(B) * L.FPS), B["n"] - 1)).save(os.path.join(out_dir, stem + ".jpg"), quality=92)
+        cover = frame(ctx, B, min(int(cover_time(B) * L.FPS), B["n"] - 1))
+        cover.save(os.path.join(out_dir, stem + ".jpg"), quality=92)
+        if a.cover_png:
+            cover.save(os.path.join(out_dir, stem + ".cover.png"))
         print(f"Wrote {mp4} ({B['total']:.1f} s, {VW}x{VH})")
 
 

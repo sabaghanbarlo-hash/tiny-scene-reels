@@ -1,0 +1,9 @@
+title: 70 in French. The logical guess is wrong!
+format: card
+type: twist
+
+guess: septante | | | seventy
+real: soixante-dix | | | seventy (60 + 10)
+why: In France, seventy is sixty plus ten.
+also: quatre-vingts | | | eighty (4 x 20)
+also: quatre-vingt-dix | | | ninety (4 x 20 + 10)

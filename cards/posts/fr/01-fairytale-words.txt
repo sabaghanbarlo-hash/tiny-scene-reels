@@ -1,0 +1,12 @@
+title: French words from fairytale cartoons
+format: post
+theme: fairytale
+kicker: French words from
+heading: Fairytale Cartoons
+
+word: château | castle | 🏰
+word: dragon | dragon | 🐉
+word: princesse | princess | 👸
+word: chevalier | knight | 🛡️
+word: sorcière | witch | 🧙
+word: trésor | treasure | 💎

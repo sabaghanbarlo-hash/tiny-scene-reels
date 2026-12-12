@@ -1,0 +1,12 @@
+title: French words from bakery stories
+format: post
+theme: bakery
+kicker: French words from
+heading: Bakery Stories
+
+word: boulangerie | bakery | 🥖
+word: croissant | croissant | 🥐
+word: gâteau | cake | 🍰
+word: farine | flour | 🌾
+word: four | oven | 🔥
+word: délicieux | delicious | 😋
