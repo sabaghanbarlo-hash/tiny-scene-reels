@@ -1,0 +1,9 @@
+title: Tree + tree + tree = which kanji?
+format: card
+type: compound
+
+part: 木 | き | ki | tree
+part: 木 | き | ki | tree
+part: 木 | き | ki | tree
+result: 森 | もり | mori | forest
+tip: Three trees make a forest.

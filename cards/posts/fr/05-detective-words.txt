@@ -1,0 +1,12 @@
+title: French words from detective cartoons
+format: post
+theme: detective
+kicker: French words from
+heading: Detective Cartoons
+
+word: enquête | investigation | 🔎
+word: indice | clue | 🧩
+word: voleur | thief | 🦹
+word: mystère | mystery | ❓
+word: secret | secret | 🤫
+word: coupable | guilty | 🕵️

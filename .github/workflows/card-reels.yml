@@ -28,6 +28,14 @@ jobs:
           for f in cards/samples/jp/*.txt; do python cards/card_reel.py jp "$f" --check --mock; done
           for f in cards/samples/fr/*.txt; do python cards/card_reel.py fr "$f" --check --mock; done
           for f in cards/posts/jp/*.txt; do python cards/card_post.py jp "$f" --check --mock; done
+          for f in cards/posts/fr/*.txt; do python cards/card_post.py fr "$f" --check --mock; done
+      - name: YouTube files come out (title/description + thumbnail)
+        run: |
+          python cards/card_reel.py jp cards/samples/jp/kanji-iwa.txt --mock --youtube -o /tmp/yt
+          python cards/card_reel.py fr cards/samples/fr/compound-gratte-ciel.txt --mock --youtube -o /tmp/yt
+          ls -la /tmp/yt
+          cat /tmp/yt/kanji-iwa.description.txt /tmp/yt/compound-gratte-ciel.description.txt
+          test -s /tmp/yt/kanji-iwa.thumbnail.png && test -s /tmp/yt/compound-gratte-ciel.thumbnail.png
 
   render:
     if: github.event_name == 'workflow_dispatch'
@@ -45,7 +53,7 @@ jobs:
           if grep -q '^format: *post' "$f"; then
             python cards/card_post.py ${{ inputs.engine }} "$f" -o out
           else
-            python cards/card_reel.py ${{ inputs.engine }} "$f" -o out
+            python cards/card_reel.py ${{ inputs.engine }} "$f" -o out --youtube
           fi
       - uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,12 @@
+title: Japanese words from Detective Conan
+format: post
+theme: detective
+kicker: Japanese words from
+heading: Detective Conan
+
+word: 事件 | じけん | jiken | case, incident | 🔍
+word: 犯人 | はんにん | hannin | culprit | 🕵️
+word: 証拠 | しょうこ | shouko | evidence | 🧩
+word: 探偵 | たんてい | tantei | detective | 🕵️
+word: 真実 | しんじつ | shinjitsu | truth | ✨
+word: 推理 | すいり | suiri | deduction | 💡

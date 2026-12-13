@@ -1,0 +1,8 @@
+title: Person + tree = which kanji?
+format: card
+type: compound
+
+part: 人 | ひと | hito | person
+part: 木 | き | ki | tree
+result: 休む | やすむ | yasumu | to rest
+tip: A person leaning on a tree to rest.

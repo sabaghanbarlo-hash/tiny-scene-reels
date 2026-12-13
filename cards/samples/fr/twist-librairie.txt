@@ -1,0 +1,9 @@
+title: Library in French? The logical guess is wrong!
+format: card
+type: twist
+
+guess: librairie | | | library
+real: bibliothèque | | | library
+why: Une librairie is a bookstore, not a library!
+also: actuellement | | | currently (not "actually")
+also: la monnaie | | | change, coins (not "money")

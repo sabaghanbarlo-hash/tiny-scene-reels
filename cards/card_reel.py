@@ -739,6 +739,35 @@ def cover_time(B):
     return (T.get(ks[0]) or T["hook"]) + 0.9
 
 
+def youtube_files(B, engine, out_dir, stem, img):
+    """<stem>.description.txt (first line = title) and <stem>.thumbnail.png: the files upload.py of the YouTube repos reads."""
+    lang, tags = (("French", "#Shorts #learnfrench #french #frenchlessons #frenchvocabulary") if engine == "fr"
+                  else ("Japanese", "#Shorts #learnjapanese #japanese #nihongo #JLPT"))
+    kinds = {"compound": ("part", "result"), "quiz": ("answer",), "thisis": ("item",), "twist": ("real", "also")}[B["type"]]
+    words = []
+    for k, v in B["pairs"]:
+        if k not in kinds:
+            continue
+        f = [x.strip() for x in v.split("|")]
+        if k == "item" and len(f) >= 4:
+            f = f[1:]                                  # drop the emoji
+        f += [""] * (4 - len(f))
+        text, reading, romaji, meaning = f[:4]
+        if not text or not meaning:
+            continue
+        words.append(f"{text} ({romaji}) - {meaning}" if romaji else f"{text} - {meaning}")
+    words = list(dict.fromkeys(words))[:6]
+    blurb = {"compound": "Two words join into a new one. Can you guess it?",
+             "quiz": "A quick quiz. Pick the right answer before the characters tell you!",
+             "thisis": "What's this? Learn the word for each picture.",
+             "twist": "The logical guess is wrong. Learn the real one!"}[B["type"]]
+    title = B["title"]
+    lines = [f"{title} | Learn {lang} in 1 minute #Shorts", "", f"{title} \U0001F338 {blurb}", ""] + words + ["", tags]
+    with open(os.path.join(out_dir, stem + ".description.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    img.save(os.path.join(out_dir, stem + ".thumbnail.png"), optimize=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Tiny card reels: vertical learning cards (kanji/word combos, quizzes, what's this, twists)")
     ap.add_argument("engine", choices=["jp", "fr", "es"])
@@ -752,6 +781,7 @@ def main():
     ap.add_argument("--cta", help="call-to-action text spoken at the end")
     ap.add_argument("--brand", help="brand name shown at the top")
     ap.add_argument("--cover-png", action="store_true", help="also write NAME.cover.png (the French queue expects it)")
+    ap.add_argument("--youtube", action="store_true", help="also write NAME.description.txt and NAME.thumbnail.png for the YouTube upload.py")
     a = ap.parse_args()
     script, out_dir = os.path.abspath(a.script), os.path.abspath(a.out)
     prev_dir = os.path.abspath(a.preview) if a.preview else None
@@ -797,6 +827,8 @@ def main():
         cover.save(os.path.join(out_dir, stem + ".jpg"), quality=92)
         if a.cover_png:
             cover.save(os.path.join(out_dir, stem + ".cover.png"))
+        if a.youtube:
+            youtube_files(B, a.engine, out_dir, stem, cover)
         print(f"Wrote {mp4} ({B['total']:.1f} s, {VW}x{VH})")
 
 

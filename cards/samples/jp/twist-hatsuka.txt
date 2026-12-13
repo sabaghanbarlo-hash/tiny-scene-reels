@@ -1,0 +1,10 @@
+title: The 20th in Japanese. The logical guess is wrong!
+format: card
+type: twist
+
+guess: 二十日 | にじゅうにち | nijuunichi | the 20th
+real: 二十日 | はつか | hatsuka | the 20th
+why: The 20th has its own special reading.
+also: 一日 | ついたち | tsuitachi | the 1st
+also: 二日 | ふつか | futsuka | the 2nd
+also: 三日 | みっか | mikka | the 3rd

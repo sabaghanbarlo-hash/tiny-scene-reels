@@ -26,6 +26,7 @@ no characters, titles or logos from real anime or cartoons.
 python cards/card_reel.py jp cards/samples/jp/kanji-iwa.txt --check          # validate a script, no audio
 python cards/card_reel.py jp cards/samples/jp/kanji-iwa.txt -o output        # real voices, needs the jp requirements
 python cards/card_post.py jp cards/posts/jp/adventure-words.txt -o post-out
+add --youtube to also write NAME.description.txt and NAME.thumbnail.png (what the YouTube repos upload)
 add --mock to use stand-in characters and test tones (layout checks without edge-tts)
 ```
 Needs ffmpeg, fonts-noto-cjk and fonts-noto-color-emoji.

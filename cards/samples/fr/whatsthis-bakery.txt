@@ -1,0 +1,11 @@
+title: What's this? At the French bakery
+format: card
+type: thisis
+prompt: C'est quoi ? | | | What's this?
+
+item: 🥖 | une baguette | | a baguette
+item: 🥐 | un croissant | | a croissant
+item: 🍞 | du pain | | some bread
+item: 🍰 | un gâteau | | a cake
+item: 🥧 | une tarte | | a pie, a tart
+item: 🍩 | un beignet | | a doughnut

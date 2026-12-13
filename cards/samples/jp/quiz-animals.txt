@@ -1,0 +1,23 @@
+title: 4 animals in Japanese. Can you get 4/4?
+format: card
+type: quiz
+
+q: Dog | 🐶
+choice: ねこ | neko | cat
+choice: うま | uma | horse
+answer: 犬 | いぬ | inu | dog
+
+q: Cat | 🐱
+choice: いぬ | inu | dog
+choice: とり | tori | bird
+answer: 猫 | ねこ | neko | cat
+
+q: Bird | 🐦
+choice: さかな | sakana | fish
+choice: うし | ushi | cow
+answer: 鳥 | とり | tori | bird
+
+q: Fish | 🐟
+choice: ねこ | neko | cat
+choice: うま | uma | horse
+answer: 魚 | さかな | sakana | fish

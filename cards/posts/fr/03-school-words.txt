@@ -1,0 +1,12 @@
+title: French words from school cartoons
+format: post
+theme: school
+kicker: French words from
+heading: School Cartoons
+
+word: école | school | 🏫
+word: cahier | notebook | 📓
+word: crayon | pencil | ✏️
+word: cartable | school bag | 🎒
+word: professeur | teacher | 🍎
+word: récréation | break time | ⚽

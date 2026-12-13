@@ -1,0 +1,12 @@
+title: French words from magic cartoons
+format: post
+theme: magic
+kicker: French words from
+heading: Magic Cartoons
+
+word: baguette magique | magic wand | 🔮
+word: magicien | wizard | 🧙
+word: potion | potion | 🧪
+word: étoile | star | ⭐
+word: lune | moon | 🌙
+word: sortilège | spell | ✨

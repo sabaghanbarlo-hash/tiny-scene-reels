@@ -1,0 +1,9 @@
+title: 3 long things in Japanese. The logical guess is wrong!
+format: card
+type: twist
+
+guess: 三本 | さんほん | sanhon | three (long things)
+real: 三本 | さんぼん | sanbon | three (long things)
+why: After the "n" sound, the h turns into b.
+also: 六本 | ろっぽん | roppon | six (long things)
+also: 八本 | はっぽん | happon | eight (long things)
