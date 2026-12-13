@@ -1,0 +1,12 @@
+title: French words from seaside cartoons
+format: post
+theme: seaside
+kicker: French words from
+heading: Seaside Cartoons
+
+word: plage | beach | 🏖️
+word: vague | wave | 🌊
+word: coquillage | seashell | 🐚
+word: bateau | boat | ⛵
+word: soleil | sun | ☀️
+word: poisson | fish | 🐟

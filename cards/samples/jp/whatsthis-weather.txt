@@ -1,0 +1,11 @@
+title: What's this? Weather words in Japanese
+format: card
+type: thisis
+prompt: これは なに？ | kore wa nani? | What's this?
+
+item: ☀️ | はれ | hare | sunny
+item: 🌧️ | あめ | ame | rain
+item: ☁️ | くもり | kumori | cloudy
+item: ❄️ | ゆき | yuki | snow
+item: 💨 | かぜ | kaze | wind
+item: ⚡ | かみなり | kaminari | thunder

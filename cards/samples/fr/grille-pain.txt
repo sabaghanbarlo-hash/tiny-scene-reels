@@ -1,0 +1,8 @@
+title: Toasts + bread = which French word?
+format: card
+type: compound
+
+part: grille | | | toasts, grills
+part: pain | | | bread
+result: grille-pain | | | toaster
+tip: A machine that toasts bread.

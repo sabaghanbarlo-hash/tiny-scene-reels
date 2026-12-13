@@ -1,0 +1,24 @@
+title: 4 colors in French. Can you get 4/4?
+format: card
+type: quiz
+ask: How do you say {q} in French?
+
+q: red | 🔴
+choice: bleu | | blue
+choice: vert | | green
+answer: rouge | | red
+
+q: yellow | 🟡
+choice: blanc | | white
+choice: noir | | black
+answer: jaune | | yellow
+
+q: green | 🟢
+choice: bleu | | blue
+choice: jaune | | yellow
+answer: vert | | green
+
+q: blue | 🔵
+choice: rouge | | red
+choice: noir | | black
+answer: bleu | | blue

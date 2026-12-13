@@ -1,0 +1,8 @@
+title: Carries + change = which French word?
+format: card
+type: compound
+
+part: porte | | | carries
+part: monnaie | | | change, coins
+result: porte-monnaie | | | coin purse
+tip: It carries your coins.

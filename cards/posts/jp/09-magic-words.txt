@@ -1,0 +1,12 @@
+title: Japanese words from magical girl anime
+format: post
+theme: magic
+kicker: Japanese words from
+heading: Magical Girl Anime
+
+word: 魔法 | まほう | mahou | magic | 🪄
+word: 変身 | へんしん | henshin | transformation | 🌟
+word: 友情 | ゆうじょう | yuujou | friendship | 💞
+word: 勇気 | ゆうき | yuuki | courage | 🦁
+word: 星 | ほし | hoshi | star | ⭐
+word: 魔女 | まじょ | majo | witch | 🧙

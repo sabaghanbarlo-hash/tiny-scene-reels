@@ -1,0 +1,8 @@
+title: Person + word = which kanji?
+format: card
+type: compound
+
+part: 人 | ひと | hito | person
+part: 言 | げん | gen | word, to say
+result: 信じる | しんじる | shinjiru | to believe
+tip: A person's word is something you can trust.

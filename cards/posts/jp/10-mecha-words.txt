@@ -1,0 +1,12 @@
+title: Japanese words from Gundam
+format: post
+theme: mecha
+kicker: Japanese words from
+heading: Gundam
+
+word: ロボット | ろぼっと | robotto | robot | 🤖
+word: 戦う | たたかう | tatakau | to fight | ⚔️
+word: 宇宙 | うちゅう | uchuu | space | 🚀
+word: 未来 | みらい | mirai | future | 🔮
+word: 平和 | へいわ | heiwa | peace | 🕊️
+word: 出発 | しゅっぱつ | shuppatsu | departure | 🛫

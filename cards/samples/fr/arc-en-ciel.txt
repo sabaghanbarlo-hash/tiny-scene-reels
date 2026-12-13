@@ -1,0 +1,9 @@
+title: Bow + in + sky = which French word?
+format: card
+type: compound
+
+part: arc | | | bow, arch
+part: en | | | in
+part: ciel | | | sky
+result: arc-en-ciel | | | rainbow
+tip: A bow in the sky: a rainbow!

@@ -1,0 +1,23 @@
+title: 4 colors in Japanese. Can you get 4/4?
+format: card
+type: quiz
+
+q: Red | 🔴
+choice: みどり | midori | green
+choice: きいろ | kiiro | yellow
+answer: 赤 | あか | aka | red
+
+q: Blue | 🔵
+choice: くろ | kuro | black
+choice: ちゃいろ | chairo | brown
+answer: 青 | あお | ao | blue
+
+q: White | ⚪
+choice: 黒 | くろ | kuro | black
+choice: 赤 | あか | aka | red
+answer: 白 | しろ | shiro | white
+
+q: Black | ⚫
+choice: 白 | しろ | shiro | white
+choice: 青 | あお | ao | blue
+answer: 黒 | くろ | kuro | black

@@ -1,0 +1,12 @@
+title: Japanese words from Haikyu!!
+format: post
+theme: sports
+kicker: Japanese words from
+heading: Haikyu!!
+
+word: 試合 | しあい | shiai | match | 🏐
+word: 練習 | れんしゅう | renshuu | practice | 💪
+word: 勝つ | かつ | katsu | to win | 🏆
+word: 負ける | まける | makeru | to lose | 😢
+word: 応援 | おうえん | ouen | cheering | 📣
+word: 跳ぶ | とぶ | tobu | to jump | ⬆️

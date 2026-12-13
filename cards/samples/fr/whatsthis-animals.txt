@@ -1,0 +1,11 @@
+title: What's this? Animals in French
+format: card
+type: thisis
+prompt: C'est quoi ? | | | What's this?
+
+item: 🐶 | un chien | | a dog
+item: 🐱 | un chat | | a cat
+item: 🐦 | un oiseau | | a bird
+item: 🐟 | un poisson | | a fish
+item: 🐰 | un lapin | | a rabbit
+item: 🐴 | un cheval | | a horse

@@ -1,0 +1,8 @@
+title: Pulls + cork = which French word?
+format: card
+type: compound
+
+part: tire | | | pulls
+part: bouchon | | | cork
+result: tire-bouchon | | | corkscrew
+tip: It pulls the cork out of the bottle.

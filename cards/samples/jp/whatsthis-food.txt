@@ -1,0 +1,11 @@
+title: What's this? Food words in Japanese
+format: card
+type: thisis
+prompt: これは なに？ | kore wa nani? | What's this?
+
+item: 🍙 | おにぎり | onigiri | rice ball
+item: 🍜 | ラーメン | raamen | ramen
+item: 🍣 | すし | sushi | sushi
+item: 🍱 | べんとう | bentou | lunch box
+item: 🍡 | だんご | dango | dumpling
+item: 🍰 | ケーキ | keeki | cake
