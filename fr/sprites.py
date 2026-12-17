@@ -104,7 +104,7 @@ def sprite(name, mouth, blink):
         d.line(PP(pts), fill=col, width=int(width * S), joint="curve")
 
     if name == "Adrien":
-        gold, gold_d, gold_l = (120, 80, 52), (92, 58, 36), (160, 114, 80)
+        gold, gold_d, gold_l = (247, 208, 120), (226, 170, 84), (255, 238, 176)
         # hair behind the head
         def back(dd):
             ell((112, 112, 448, 440), gold, dd)
@@ -146,7 +146,7 @@ def sprite(name, mouth, blink):
             line(_bez(root, ctrl, tip, 10), gold_d, 6)
         for root, ctrl, tip in (((340, 130), (300, 150), (268, 178)), ((240, 126), (212, 146), (196, 176))):
             line(_bez(root, ctrl, tip, 8), gold_l, 5)
-        d.arc(P(178, 296, 244, 324), 200, 340, fill=(92, 58, 36), width=int(5 * S)); d.arc(P(316, 290, 382, 318), 200, 340, fill=(92, 58, 36), width=int(5 * S))
+        d.arc(P(178, 296, 244, 324), 200, 340, fill=(206, 154, 88), width=int(5 * S)); d.arc(P(316, 290, 382, 318), 200, 340, fill=(206, 154, 88), width=int(5 * S))
         _eyes(d, P, S, blink, lash=False)
     else:
         navy, navy_d, navy_l = (34, 34, 44), (22, 22, 30), (74, 76, 98)
