@@ -1,0 +1,14 @@
+title: Ice Cream in Japanese?
+format: card
+type: glue
+
+ask: What's "ice" in Japanese?
+word: 氷 | こおり | koori | ice
+ask: And "cream"?
+word: クリーム | | kuriimu | cream
+ask: So ice cream is...
+guess: 氷クリーム | こおりクリーム | koori kuriimu | ice cream?
+say: No! Ice cream is...
+real: アイスクリーム | | aisu kuriimu | ice cream
+shock: Aisu?! That's English again!
+say: Yep! "Koori" is for real ice.

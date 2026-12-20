@@ -1,0 +1,14 @@
+title: 大丈夫 Doesn't Mean What You Think!
+format: card
+type: glue
+
+ask: What does 大 mean?
+word: 大 | だい | dai | big
+ask: And 丈?
+word: 丈 | じょう | jou | tall
+ask: And 夫?
+word: 夫 | おっと | otto | husband
+ask: So 大丈夫 means "big tall husband"?
+say: Ha ha, no! It means...
+real: 大丈夫 | だいじょうぶ | daijoubu | I'm OK
+shock: A big tall husband is... OK?! What?!

@@ -1,0 +1,16 @@
+title: Christmas Tree in French?
+format: card
+type: glue
+
+ask: What's "tree" in French?
+word: arbre | tree
+ask: And "Christmas"?
+word: Noël | Christmas
+ask: So Christmas tree is...
+guess: arbre de Noël | Christmas tree?
+say: People would understand, but we say «sapin de Noël»!
+real: sapin de Noël | Christmas tree (fir)
+shock: Sapin?! What's a sapin?
+say: A fir tree!
+ask: So the carol is «Mon beau sapin»?
+say: Yes! My beautiful fir tree!

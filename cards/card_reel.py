@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Card Reels: vertical 9:16 learning cards for Instagram Reels and YouTube Shorts (Tiny Japanese, Tiny French, ...).
 
-Four lesson types, one short script file each (see cards/README.md and cards/DIRECTOR_PROMPT.md):
+Five lesson types, one short script file each (see cards/README.md and cards/DIRECTOR_PROMPT.md):
 
   type: compound   parts that join into a new word  (kanji: 山 + 石 = 岩,  French: gratte + ciel = gratte-ciel)
   type: quiz       "How do you say ...?" with 3 choices, a think pause and the answer
   type: thisis     "What's this?" with a picture (emoji), the question is asked, then the word appears
   type: twist      the logical guess vs the real reading/word, then more words that work the same way
+  type: glue       a two-character dialogue: the learner joins two words (Christmas + tree), the teacher says no and gives the real word
 
 The channel's own characters (Mika & Alex / the French cast) stand under the card and talk with their real voices.
 Everything is drawn in code (Pillow) and encoded with ffmpeg: no API keys, no paid services.
@@ -668,7 +669,181 @@ class Twist:
         return pn
 
 
-TYPES = {"compound": Compound, "quiz": Quiz, "thisis": ThisIs, "twist": Twist}
+class Glue:
+    """type: glue  -  "A + B = ?": the learner joins two words, the teacher says "No!" and gives the real word.
+
+    A two-character dialogue in English with the foreign words dropped in (the format of the 'Christmas in
+    Japanese?' reference video). The beats play in file order, one line each:
+
+      ask:   <English>      the learner says it (caption + talking character; foreign words inside are spoken in the
+                            foreign voice: Japanese script as is, French between «guillemets»)
+      say:   <English>      the teacher says it
+      shock: <English>      the learner reacts (surprise marks)
+      word:  text | reading | romaji | meaning     the teacher says a word, its card appears
+      guess: text | reading | romaji | meaning     the learner says the joined guess; it is crossed out at the next beat
+      real:  text | reading | romaji | meaning     the teacher gives the real word (green card, confetti)
+
+    Optional header 'asker: <name>' picks the learner (default: the second character asks, the first answers).
+    """
+    key_times = ("real", "guess", "first")
+    BEATS = ("ask", "say", "shock", "word", "guess", "real")
+    VISIBLE = 4                                            # cards on screen at once (older ones scroll away)
+
+    def __init__(self, ctx, pairs, tr, ev, hook):
+        L, jp = ctx.L, ctx.jp
+        self.ctx = ctx
+        h = ctx.hosts
+        asker = first(pairs, "asker")
+        self.teacher, self.learner = h[0], h[1]
+        if asker:
+            m = [n for n in h if n.lower() == asker.lower()]
+            if m:
+                self.learner, self.teacher = m[0], [n for n in h if n != m[0]][0]
+            elif not ctx.mock:                              # the stand-in engine only has the Japanese cast
+                raise ScriptError(f"'asker:' must be one of {', '.join(h)} (got {asker!r})")
+        T = self.T = {"first": None, "guess": None, "real": None}
+        self.lines, self.cards = [], []
+        start(tr, ev, T, first(pairs, "hook_say") or hook)
+        pending = None
+        for k, v in pairs:
+            if k not in self.BEATS:
+                continue
+            t0 = tr.t
+            if not v:
+                raise ScriptError(f"'{k}:' line is empty")
+            if T["first"] is None:
+                T["first"] = t0
+            if pending is not None:                         # the beat after a guess is the answer: cross the guess out
+                pending["x"] = t0
+                sfx_at(ev, t0, "buzz")
+                pending = None
+            if k in ("ask", "say", "shock"):
+                who = self.teacher if k == "say" else self.learner
+                if k == "shock":
+                    sfx_at(ev, t0, "pop")
+                if hasattr(tr, "mixed"):                    # real engine: English by the narrator, foreign words by the character
+                    tr.mixed(speech(v), jp_who=who)
+                else:
+                    tr.say(speech(v), "Narrator")
+                tr.talk.append((who, t0, tr.t))
+                self.lines.append(dict(t=t0, end=tr.t, who=who, text=v))
+                tr.gap(0.3)
+            else:
+                w = word(v, L, jp)
+                who = self.learner if k == "guess" else self.teacher
+                sfx_at(ev, t0, "ding" if k == "real" else "pop")
+                tr.say(w["say"], who, "-25%")
+                card = dict(w=w, kind=k, t=t0, x=None, who=who)
+                self.cards.append(card)
+                if k == "guess":
+                    pending = card
+                    if T["guess"] is None:
+                        T["guess"] = t0
+                if k == "real" and T["real"] is None:
+                    T["real"] = t0
+                tr.gap(0.55 if k != "real" else 0.8)
+        if T["first"] is None:
+            raise ScriptError("glue needs ask:/say:/word:/guess:/real: lines")
+        if T["real"] is None:
+            raise ScriptError("glue needs at least one 'real:' line (the word that is the answer)")
+        if pending is not None:
+            pending["x"] = tr.t
+            sfx_at(ev, tr.t, "buzz")
+        tr.gap(0.4)
+        finish(ctx, tr, T, ev, first(pairs, "cta_say") or "Save this. Follow " + ctx.brand + " for more!")
+
+    def _caption(self, ctx, text):
+        L, th = ctx.L, ctx.th
+        c = ctx.__dict__.setdefault("rc", {})
+        key = ("gcap", text)
+        if key not in c:
+            pn = panel(920, 170, th["tint"] + (252,), th["main"], 6, 50)
+            for size in (54, 48, 42, 36, 32):
+                if len(L.wrap(text, L.font(size, True), 840)) <= 2:
+                    break
+            im = wrapped(L, text, size, L.INK, True, 840, 1.22)
+            pn.alpha_composite(im, ((pn.width - im.width) // 2, 40 + (170 - im.height) // 2 - 4))
+            c[key] = pn
+        return c[key]
+
+    def _row(self, ctx, w, kind, crossed):
+        L, th = ctx.L, ctx.th
+        c = ctx.__dict__.setdefault("rc", {})
+        key = ("grow", w["text"], w["reading"], w["romaji"], w["meaning"], kind, crossed)
+        if key in c:
+            return c[key]
+        if kind == "real":
+            fill, outline, ow = (226, 247, 236, 252), GOOD, 8
+        elif kind == "guess":
+            fill, outline, ow = (244, 244, 247, 248), (BAD if crossed else (200, 200, 210)), 5
+        else:
+            fill, outline, ow = (255, 255, 255, 250), th["main"], 5
+        pn = panel(900, 100, fill, outline, ow, 50)
+        d = ImageDraw.Draw(pn)
+        ink = (140, 140, 150) if crossed else L.INK
+        cy = 40 + 50
+        marked = kind == "real" or crossed
+        x0 = 40 + (84 if marked else 36)
+        sub = w["reading"] if (w["reading"] and w["reading"] != w["text"]) else ""
+        rom = w["romaji"]
+        mid = bool(sub or rom)
+        d.text((x0, cy), w["text"], font=fit(L, w["text"], 64, True, 300 if mid else 520, 26), fill=ink, anchor="lm")
+        if mid:
+            mx = 40 + 420
+            if sub and rom:
+                d.text((mx, cy - 20), sub, font=fit(L, sub, 38, True, 270, 22), fill=ink, anchor="lm")
+                d.text((mx, cy + 22), rom, font=fit(L, rom, 34, True, 270, 20), fill=(150, 150, 160) if crossed else th["dark"], anchor="lm")
+            else:
+                s = rom or sub
+                d.text((mx, cy), s, font=fit(L, s, 44, True, 270, 22), fill=(150, 150, 160) if crossed else th["dark"], anchor="lm")
+        if w["meaning"]:
+            d.text((40 + 900 - 28, cy), w["meaning"], font=fit(L, w["meaning"], 32, False, 230 if mid else 300, 18),
+                   fill=(150, 150, 160) if crossed else L.SOFT, anchor="rm")
+        if marked:                                           # drawn, so it never depends on a font glyph
+            col = GOOD if kind == "real" else BAD
+            mx, my = 40 + 46, cy
+            d.ellipse((mx - 26, my - 26, mx + 26, my + 26), fill=col)
+            if kind == "real":
+                d.line([(mx - 14, my + 1), (mx - 4, my + 11), (mx + 15, my - 10)], fill=(255, 255, 255), width=7, joint="curve")
+            else:
+                d.line([(mx - 11, my - 11), (mx + 11, my + 11)], fill=(255, 255, 255), width=7)
+                d.line([(mx - 11, my + 11), (mx + 11, my - 11)], fill=(255, 255, 255), width=7)
+        c[key] = pn
+        return pn
+
+    def draw(self, fr, t, ctx):
+        L, th, T = ctx.L, ctx.th, self.T
+        if t >= T["cta"]:
+            return
+        d = ImageDraw.Draw(fr)
+        shown = [c for c in self.cards if c["t"] <= t]
+        last_card = shown[-1]["t"] if shown else -1.0
+        cur = None
+        for ln in self.lines:
+            if ln["t"] <= t:
+                cur = ln
+        if cur and cur["t"] >= last_card:                    # a new card clears the caption
+            a = prog(t, cur["t"], 0.25)
+            col = th["main"] if cur["who"] == self.learner else th["dark"]
+            put(fr, label(ctx, cur["who"].upper(), 30, fill=col), VW / 2, 462, 1.0, ease_out(a * 2))
+            put(fr, self._caption(ctx, cur["text"]), VW / 2, 585 + 14 * (1 - ease_out(a)), 1.0, ease_out(a * 2))
+        for idx, c in enumerate(shown[-self.VISIBLE:]):
+            a = prog(t, c["t"], 0.35)
+            y = 735 + idx * 112
+            crossed = c["x"] is not None and t >= c["x"]
+            img = self._row(ctx, c["w"], c["kind"], crossed)
+            if c["kind"] == "real":
+                put(fr, img, VW / 2, y, pop(a), ease_out(a * 2))
+                confetti(fr, VW / 2, y, t - c["t"], [th["main"], GOLD, GOOD], n=24, seed=8, life=1.2)
+            else:
+                put(fr, img, VW / 2 + 80 * (1 - ease_out(a)), y, 1.0, ease_out(a * 2))
+            if crossed and c["kind"] == "guess":
+                ax = prog(t, c["x"], 0.25)
+                x1 = VW / 2 - 430
+                d.line([(x1, y + 32), (x1 + 860 * ax, y - 32)], fill=BAD + (255,), width=10)
+
+
+TYPES = {"compound": Compound, "quiz": Quiz, "thisis": ThisIs, "twist": Twist, "glue": Glue}
 
 
 # ------------------------------------------------------------------ build + render
@@ -743,7 +918,7 @@ def youtube_files(B, engine, out_dir, stem, img):
     """<stem>.description.txt (first line = title) and <stem>.thumbnail.png: the files upload.py of the YouTube repos reads."""
     lang, tags = (("French", "#Shorts #learnfrench #french #frenchlessons #frenchvocabulary") if engine == "fr"
                   else ("Japanese", "#Shorts #learnjapanese #japanese #nihongo #JLPT"))
-    kinds = {"compound": ("part", "result"), "quiz": ("answer",), "thisis": ("item",), "twist": ("real", "also")}[B["type"]]
+    kinds = {"compound": ("part", "result"), "quiz": ("answer",), "thisis": ("item",), "twist": ("real", "also"), "glue": ("word", "real")}[B["type"]]
     words = []
     for k, v in B["pairs"]:
         if k not in kinds:
@@ -760,7 +935,8 @@ def youtube_files(B, engine, out_dir, stem, img):
     blurb = {"compound": "Two words join into a new one. Can you guess it?",
              "quiz": "A quick quiz. Pick the right answer before the characters tell you!",
              "thisis": "What's this? Learn the word for each picture.",
-             "twist": "The logical guess is wrong. Learn the real one!"}[B["type"]]
+             "twist": "The logical guess is wrong. Learn the real one!",
+             "glue": "Join the two words and... surprise! The real word is different."}[B["type"]]
     title = B["title"]
     lines = [f"{title} | Learn {lang} in 1 minute #Shorts", "", f"{title} \U0001F338 {blurb}", ""] + words + ["", tags]
     with open(os.path.join(out_dir, stem + ".description.txt"), "w", encoding="utf-8") as fh:

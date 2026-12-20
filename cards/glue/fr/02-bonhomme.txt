@@ -1,0 +1,15 @@
+title: Snowman in French?
+format: card
+type: glue
+
+ask: What's "snow" in French?
+word: neige | snow
+ask: And "man"?
+word: homme | man
+ask: So snowman is...
+guess: homme de neige | snowman?
+say: No! It's «bonhomme de neige»!
+real: bonhomme de neige | snowman
+shock: Bonhomme?!
+say: It means "good man"!
+shock: A good man made of snow?! What?!
