@@ -1,0 +1,15 @@
+title: Pineapple in French?
+format: card
+type: glue
+
+ask: What's "pine" in French?
+word: pin | pine
+ask: And "apple"?
+word: pomme | apple
+ask: So pineapple is...
+guess: pomme de pin | pineapple?
+say: No! That's a pine cone!
+shock: A pine cone?!
+say: Yep! Pineapple is...
+real: ananas | pineapple
+shock: Ananas?! That sounds nothing like it!

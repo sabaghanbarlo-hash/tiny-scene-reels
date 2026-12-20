@@ -1,0 +1,16 @@
+title: Good Morning in French?
+format: card
+type: glue
+
+ask: What's "good" in French?
+word: bon | good
+ask: And "morning"?
+word: matin | morning
+ask: So good morning is...
+guess: bon matin | good morning?
+say: In France, no! We say...
+real: bonjour | good morning
+shock: Bonjour? That's "good day"!
+say: Yes! We say it all day, not just in the morning!
+shock: Even at lunch?!
+say: Yes! Until the evening: «bonsoir»!

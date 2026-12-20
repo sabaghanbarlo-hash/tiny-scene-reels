@@ -1,0 +1,15 @@
+title: Snowman in Japanese?
+format: card
+type: glue
+
+ask: What's "snow" in Japanese?
+word: 雪 | ゆき | yuki | snow
+ask: And "man"?
+word: 男 | おとこ | otoko | man
+ask: So snowman is...
+guess: 雪男 | ゆきおとこ | yuki otoko | snowman?
+say: No no no! That's the yeti!
+shock: The Abominable Snowman?!
+say: Yep! A real snowman is...
+real: 雪だるま | ゆきだるま | yuki daruma | snowman (snow doll)
+shock: Wait, my snowman is a doll?!

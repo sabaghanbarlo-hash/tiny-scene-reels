@@ -27,6 +27,8 @@ jobs:
         run: |
           for f in cards/samples/jp/*.txt; do python cards/card_reel.py jp "$f" --check --mock; done
           for f in cards/samples/fr/*.txt; do python cards/card_reel.py fr "$f" --check --mock; done
+          for f in cards/glue/jp/*.txt; do python cards/card_reel.py jp "$f" --check --mock; done
+          for f in cards/glue/fr/*.txt; do python cards/card_reel.py fr "$f" --check --mock; done
           for f in cards/posts/jp/*.txt; do python cards/card_post.py jp "$f" --check --mock; done
           for f in cards/posts/fr/*.txt; do python cards/card_post.py fr "$f" --check --mock; done
       - name: YouTube files come out (title/description + thumbnail)

@@ -1,0 +1,17 @@
+title: Christmas Tree in Japanese?
+format: card
+type: glue
+
+ask: What's "Christmas" in Japanese?
+word: クリスマス | | kurisumasu | Christmas
+ask: And what's "tree"?
+word: 木 | き | ki | tree
+ask: So Christmas tree is...
+guess: クリスマス木 | くりすますき | kurisumasu ki | Christmas tree?
+say: No!
+real: クリスマスツリー | | kurisumasu tsurii | Christmas tree
+shock: What?! That's just English!
+say: "Ki" is only for real trees.
+ask: And in the carol "O Christmas tree"?
+word: もみの木 | | momi no ki | fir tree
+shock: A "ki" again?! Seriously?!

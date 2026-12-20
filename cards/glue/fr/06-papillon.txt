@@ -1,0 +1,14 @@
+title: Butterfly in French?
+format: card
+type: glue
+
+ask: What's "butter" in French?
+word: beurre | butter
+ask: And "fly"?
+word: mouche | fly
+ask: So butterfly is...
+guess: beurre mouche | butterfly?
+say: No!
+real: papillon | butterfly
+shock: Papillon?! No butter at all?!
+say: No butter. No fly. Just papillon!

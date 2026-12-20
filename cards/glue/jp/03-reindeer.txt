@@ -1,0 +1,15 @@
+title: Reindeer in Japanese?
+format: card
+type: glue
+
+ask: What's "deer" in Japanese?
+word: 鹿 | しか | shika | deer
+ask: And "Christmas"?
+word: クリスマス | | kurisumasu | Christmas
+ask: So reindeer is...
+guess: クリスマス鹿 | くりすますしか | kurisumasu shika | reindeer?
+say: No! It's a totally different word!
+real: トナカイ | | tonakai | reindeer
+shock: Tonakai?! Where's the deer?!
+say: "Shika" is for the deer in Nara.
+ask: So Santa's flying tonakai are coming tonight!

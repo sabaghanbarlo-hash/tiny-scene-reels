@@ -1,0 +1,15 @@
+title: Sunflower in French?
+format: card
+type: glue
+
+ask: What's "sun" in French?
+word: soleil | sun
+ask: And "flower"?
+word: fleur | flower
+ask: So sunflower is...
+guess: fleur de soleil | sunflower?
+say: Close, but no!
+real: tournesol | sunflower
+shock: Tournesol?! Where's the flower?!
+say: It means "turns-sun", because it turns toward the sun!
+shock: A flower that turns... what?!

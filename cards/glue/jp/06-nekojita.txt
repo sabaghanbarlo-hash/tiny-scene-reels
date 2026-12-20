@@ -1,0 +1,14 @@
+title: Cat Tongue in Japanese?
+format: card
+type: glue
+
+ask: What's "cat" in Japanese?
+word: 猫 | ねこ | neko | cat
+ask: And "tongue"?
+word: 舌 | した | shita | tongue
+ask: So "cat tongue" is a cat's tongue?
+guess: 猫の舌 | ねこのした | neko no shita | a cat's tongue?
+say: Nope! It's a person who can't eat hot food!
+real: 猫舌 | ねこじた | nekojita | can't eat hot food
+shock: What?! Why a cat?!
+say: Because cats don't like hot food!
