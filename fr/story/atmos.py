@@ -203,6 +203,17 @@ def weather_state(seg, tt):
     return (new, 1.0)
 
 
+try:                       # optional cozy lights for rooms (cozy.py next to this file); COZY_LIGHTS=0 turns them off
+    import cozy as _cozy
+except Exception:
+    _cozy = None
+
+
+def _lit(img, scene, tod):
+    '''Cozy lights in rooms (outdoor scenes are returned untouched); the title pill at the top left stays clean.'''
+    return img if _cozy is None else _cozy.apply(img, scene, floor_y=L.FLOOR_Y, tod=tod, outdoor=OUTDOOR, layout="lesson", protect=(30, 24, 1150, 168))
+
+
 def frame_bg(R, name, variant, bg, fg, seg, tt):
     '''(frame, foreground strip) for this moment: the scene background graded for time of day and weather.'''
     cache = R.__dict__.setdefault("_atm", {})
@@ -212,7 +223,7 @@ def frame_bg(R, name, variant, bg, fg, seg, tt):
     def graded(kd):
         key = (name, variant, tod, kd)
         if key not in cache:
-            cache[key] = (grade(bg, name, tod, kd), grade_strip(fg, name, tod, kd))
+            cache[key] = (_lit(grade(bg, name, tod, kd), name, tod), grade_strip(fg, name, tod, kd))
         return cache[key]
     cbg, cfg = graded(None)
     if kind and name in OUTDOOR and k > 0.01:
