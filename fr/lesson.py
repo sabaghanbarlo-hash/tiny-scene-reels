@@ -14,6 +14,10 @@ Same characters and look as the Tiny French Reels project, but landscape.
 import argparse, asyncio, bisect, functools, glob, math, os, random, re, subprocess, sys, tempfile, time, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+try:                       # optional cozy lights for indoor backgrounds (cozy.py); COZY_LIGHTS=0 turns them off
+    import cozy as COZY
+except Exception:
+    COZY = None
 
 W, H, FPS, SR = 1920, 1080, 24, 24000
 CHAR_SCALE, CHAR_Y = 0.9, 190
@@ -274,6 +278,8 @@ def make_scene(scene):
     if scene in ("cafe", "restaurant"):
         for x in (330, 1500):
             g.rounded_rectangle((x, 4, x + 84, 46), radius=14, fill=(255, 255, 255)); g.ellipse((x + 70, 12, x + 108, 38), outline=(255, 255, 255), width=8)
+    if COZY:                                          # cozy lights in rooms (outdoor scenes are left alone)
+        bg = COZY.apply(bg.convert("RGB"), scene, floor_y=FLOOR_Y, layout="lesson", outdoor=getattr(globals().get("FP"), "OUTDOOR", ()))
     return bg.convert("RGB"), fg
 
 
