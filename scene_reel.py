@@ -121,6 +121,7 @@ class ReelRenderer:
         x0 = max(0, min(centers) - pad)
         x1 = min(1920, max(centers) + pad)
         self.crop = (x0, CROP_TOP, x1, CROP_BOTTOM)
+        L.COZY_VIEW = self.crop                           # cozy lights stay inside the visible window (see cozy.py)
         L.story_card = lambda ln: Image.new("RGBA", (2, 2), (0, 0, 0, 0))   # captions are drawn by this wrapper, bigger
         self.R = L.Renderer(B)
         self.cache = {}
