@@ -211,7 +211,7 @@ except Exception:
 
 def _lit(img, scene, tod):
     '''Cozy lights in rooms (outdoor scenes are returned untouched); the title pill at the top left stays clean.'''
-    return img if _cozy is None else _cozy.apply(img, scene, floor_y=L.FLOOR_Y, tod=tod, outdoor=OUTDOOR, layout="lesson", protect=(30, 24, 1150, 168))
+    return img if _cozy is None else _cozy.apply(img, scene, floor_y=L.FLOOR_Y, tod=tod, outdoor=OUTDOOR, layout="lesson", protect=(30, 24, 1150, 168), view=getattr(L, "COZY_VIEW", None))
 
 
 def frame_bg(R, name, variant, bg, fg, seg, tt):
