@@ -2,7 +2,7 @@
 """Daily lesson Reels: English explanations, target-language examples, one presenter per video.
     python lesson_reel.py scenes/day/fr/day-01-morning.txt -o output
 """
-import argparse, asyncio, math, os, subprocess, sys, tempfile, functools
+import argparse, asyncio, math, os, subprocess, sys, tempfile, time, functools
 import numpy as np, edge_tts
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -10,7 +10,8 @@ sys.path[:0] = [os.path.join(ROOT, "fr"), os.path.join(ROOT, "fr", "story")]
 import rigsvg as RS
 
 W, H, FPS, FLOOR = 720, 1280, 24, 940
-VOICES = {"en": "en-US-AvaNeural", "Marinette": "fr-FR-DeniseNeural", "Adrien": "fr-FR-HenriNeural"}
+EN_VOICES = {"Marinette": "en-US-AvaNeural", "Adrien": "en-US-AndrewNeural"}   # English explanations match the presenter
+VOICES = {"Marinette": "fr-FR-DeniseNeural", "Adrien": "fr-FR-HenriNeural"}
 THEMES = {"bed": ("#fbc02d", "#e65100"), "calendar": ("#3fd19a", "#0b8a78"), "mirror": ("#a18cff", "#4a34b0"),
           "wake": ("#ffc93c", "#d35400"), "stand": ("#ff9e7a", "#b0274f"), "shower": ("#4fd0f0", "#0d66b0"),
           "dress": ("#ffb28a", "#c0345c"),
@@ -38,6 +39,14 @@ def pcm(path):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", "24000", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.int16)
 
+def speak(text, voice_name, rate, path):
+    for attempt in range(4):
+        try:
+            return asyncio.run(edge_tts.Communicate(text, voice_name, rate=rate).save(path))
+        except Exception:
+            if attempt == 3: raise
+            time.sleep(3 * (attempt + 1))
+
 def voice(lines, who, tmp):
     audio, t, n = [np.zeros(4800, np.int16)], 0.2, 0
     for ln in lines:
@@ -45,7 +54,7 @@ def voice(lines, who, tmp):
         for lang, text in ln["say"]:
             p = os.path.join(tmp, f"{n}.mp3"); n += 1
             fr = lang == "fr"
-            asyncio.run(edge_tts.Communicate(text, VOICES[who if fr else "en"], rate="-15%" if fr else "+0%").save(p))
+            speak(text, VOICES[who] if fr else EN_VOICES[who], "-15%" if fr else "+0%", p)
             a = pcm(p); gap = np.zeros(int(24000 * .2), np.int16)
             audio += [a, gap]; t += (len(a) + len(gap)) / 24000
         audio.append(np.zeros(7200, np.int16)); t += .3
