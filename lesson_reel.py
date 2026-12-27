@@ -6,12 +6,23 @@ import argparse, asyncio, math, os, subprocess, sys, tempfile, time, functools
 import numpy as np, edge_tts
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ROOT = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(ROOT, "fr"), os.path.join(ROOT, "fr", "story")]
-import rigsvg as RS
+RS = None          # the character rig of the chosen language, loaded in main()
+LANG = "fr"
+BRAND = {"fr": "Tiny French", "ja": "Tiny Japanese"}
+HOSTS = {"fr": ("Marinette", "Adrien"), "ja": ("Mika", "Alex")}
+JP_LOOK = {"Mika": dict(hair=(74, 45, 38), skin=(255, 224, 205), top=(244, 168, 184), accent=(222, 110, 134), long_hair=True),
+           "Alex": dict(hair=(139, 98, 64), skin=(250, 214, 190), top=(142, 178, 150), accent=(96, 150, 112), long_hair=False)}
+
+def load_rig(lang):
+    global RS, LANG
+    d = os.path.join(ROOT, "jp" if lang == "ja" else "fr")
+    sys.path[:0] = [d, os.path.join(d, "story")]
+    import rigsvg
+    RS, LANG = rigsvg, lang
 
 W, H, FPS, FLOOR = 720, 1280, 24, 940
-EN_VOICES = {"Marinette": "en-US-AvaNeural", "Adrien": "en-US-AndrewNeural"}   # English explanations match the presenter
-VOICES = {"Marinette": "fr-FR-DeniseNeural", "Adrien": "fr-FR-HenriNeural"}
+EN_VOICES = {"Marinette": "en-US-AvaNeural", "Adrien": "en-US-AndrewNeural", "Mika": "en-US-AvaNeural", "Alex": "en-US-AndrewNeural"}   # English explanations match the presenter
+VOICES = {"Marinette": "fr-FR-DeniseNeural", "Adrien": "fr-FR-HenriNeural", "Mika": "ja-JP-NanamiNeural", "Alex": "ja-JP-KeitaNeural"}
 THEMES = {"bed": ("#fbc02d", "#e65100"), "calendar": ("#3fd19a", "#0b8a78"), "mirror": ("#a18cff", "#4a34b0"),
           "wake": ("#ffc93c", "#d35400"), "stand": ("#ff9e7a", "#b0274f"), "shower": ("#4fd0f0", "#0d66b0"),
           "dress": ("#ffb28a", "#c0345c"),
@@ -53,7 +64,7 @@ def voice(lines, who, tmp):
         ln["start"] = t
         for lang, text in ln["say"]:
             p = os.path.join(tmp, f"{n}.mp3"); n += 1
-            fr = lang == "fr"
+            fr = lang != "en"          # target-language segment
             speak(text, VOICES[who] if fr else EN_VOICES[who], "-15%" if fr else "+0%", p)
             a = pcm(p); gap = np.zeros(int(24000 * .2), np.int16)
             audio += [a, gap]; t += (len(a) + len(gap)) / 24000
@@ -138,7 +149,10 @@ def background(scene, day):
     for i, c in enumerate(("#3b82f6", "#f02f6b", "#3fd19a", "#fbbf24", "#6d28d9")):
         d.rounded_rectangle((56 + i * 27, 345 + (i % 2) * 10, 78 + i * 27, 395), 4, fill=c)
     d.rounded_rectangle((560, 330, 675, 420), 8, fill="#fff7e6", outline="#8a5a3b", width=8)
-    d.polygon([(617, 345), (598, 408), (608, 408), (617, 385), (627, 408), (637, 408)], fill="#475569"); d.line((603, 390, 632, 390), fill="#475569", width=4)
+    if LANG == "ja":          # Mount Fuji instead of the Eiffel Tower
+        d.polygon([(575, 405), (617, 350), (660, 405)], fill="#4a6fa5"); d.polygon([(601, 371), (617, 350), (634, 372), (617, 366)], fill="white")
+    else:
+        d.polygon([(617, 345), (598, 408), (608, 408), (617, 385), (627, 408), (637, 408)], fill="#475569"); d.line((603, 390, 632, 390), fill="#475569", width=4)
     if scene == "cafe":
         for i in range(12): d.pieslice((i * 60, 130, i * 60 + 60, 200), 0, 180, fill="#b4232f" if i % 2 else "#fff7e6")
         d.rounded_rectangle((400, 790, 700, 815), 10, fill="#8a5a3b"); d.rectangle((535, 815, 565, FLOOR), fill="#6b4128")
@@ -177,7 +191,7 @@ def follow_card(im, t, age):
     k = min(1, age / .35); y = int(235 + (1 - k) * 60)
     d.rounded_rectangle((60, y, 660, y + 230), 44, fill="#fff7fb", outline="#f02f6b", width=8)
     d.text((360, y + 62), "Follow", font=font(50), fill="#1e1b4b", anchor="mm")
-    d.text((360, y + 132), "Tiny French", font=font(70), fill="#2563eb", anchor="mm")
+    d.text((360, y + 132), BRAND[LANG], font=font(70 if LANG == "fr" else 62), fill="#2563eb", anchor="mm")
     d.text((360, y + 192), "A new tiny lesson every day", font=font(28), fill="#64748b", anchor="mm")
     for i in range(10):
         q = (t * .35 + i / 10) % 1; x, hy, r = 50 + (i * 137) % 620, 930 - 480 * q, 11 + i % 3 * 4
@@ -194,6 +208,7 @@ FURNITURE = {
 def sprite(who, mouth, blink, expr, pose, pk, arm, walk, tick):
     cfg = dict(fr=True, hair=(50, 68, 122), skin=(253, 227, 203), top=(88, 130, 182), accent=(228, 140, 152),
                long_hair=False, trouser=(236, 228, 212), shoe=(214, 64, 70))
+    cfg = JP_LOOK.get(who, cfg)
     im = RS.render(who, cfg, mouth, blink, expr, walk, arm, False, tick / 8, 350, 600, pose, pk)
     if im is None: raise SystemExit(f"cannot draw {who}")
     return im
@@ -234,20 +249,31 @@ def act(im, who, beat, age, t, mouth, scene):
     if expr == "surprised": d.text((x + 300, y + 60), "!", font=font(90), fill="#f02f6b", stroke_width=5, stroke_fill="white")
     if expr == "thinking": d.text((x + 310, y + 50), "?", font=font(90), fill="#6d28d9", stroke_width=5, stroke_fill="white")
 
+def jfont(n):
+    for p in ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"):
+        if os.path.exists(p): return ImageFont.truetype(p, n)
+    raise SystemExit("Japanese font missing (install fonts-noto-cjk)")
+
 def chips(im, items, age):
+    """Chip syntax: word or word~romaji; a leading * highlights it."""
     d = ImageDraw.Draw(im); size = 52
-    while size > 24:
-        f = font(size); ws = [f.getlength(c.lstrip("*")) + 36 for c in items]
+    make = jfont if LANG == "ja" else font
+    parts = [(c.lstrip("*").split("~") + [""])[:2] for c in items]
+    while size > 22:
+        f, small = make(size), font(int(size * .5))
+        ws = [max(f.getlength(w), small.getlength(r)) + 36 for w, r in parts]
         if sum(ws) + 12 * (len(ws) - 1) <= W - 40: break
         size -= 2
     x = (W - sum(ws) - 12 * (len(ws) - 1)) / 2
-    for i, (c, w) in enumerate(zip(items, ws)):
+    for i, (c, (word, roma), w) in enumerate(zip(items, parts, ws)):
         k = min(1, max(0, (age - i * .12) / .2))
         if k > 0:
             y = 230 + (1 - k) * 40
+            tall = size + 34 + (int(size * .6) if any(r for _, r in parts) else 0)
             col = "#f02f6b" if c.startswith("*") else ("#2563eb" if i == 0 else "#6d28d9")
-            d.rounded_rectangle((x, y, x + w, y + size + 34), 20, fill=col, outline="white", width=4)
-            d.text((x + w / 2, y + (size + 34) / 2), c.lstrip("*"), font=f, fill="white", anchor="mm")
+            d.rounded_rectangle((x, y, x + w, y + tall), 20, fill=col, outline="white", width=4)
+            d.text((x + w / 2, y + (size + 34) / 2), word, font=f, fill="white", anchor="mm")
+            if roma: d.text((x + w / 2, y + tall - size * .4), roma, font=small, fill="white", anchor="mm")
         x += w + 12
 
 def subtitle(im, text):
@@ -263,7 +289,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("script"); ap.add_argument("-o", "--out", default="output")
     a = ap.parse_args()
     meta, lines = parse(a.script); who, day = meta["presenter"], int(meta["day"])
-    if who not in ("Marinette", "Adrien"): raise SystemExit("presenter must be Marinette or Adrien")
+    lang = meta.get("language", "fr")
+    if who not in HOSTS.get(lang, ()): raise SystemExit(f"presenter for {lang} must be one of {HOSTS.get(lang)}")
+    load_rig(lang)
     os.makedirs(a.out, exist_ok=True)
     stem = os.path.splitext(os.path.basename(a.script))[0]; out = os.path.join(a.out, stem + ".mp4")
     with tempfile.TemporaryDirectory() as tmp:
