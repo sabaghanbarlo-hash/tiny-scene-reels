@@ -317,6 +317,17 @@ def main():
             ff.stdin.write(im.convert("RGB").tobytes())
         ff.stdin.close()
         if ff.wait(): raise SystemExit("ffmpeg failed")
+    write_text(meta, lines, a.out, stem)
     print(out)
+
+def write_text(meta, lines, out, stem):
+    """Title/description for YouTube and caption for Instagram."""
+    lang = meta.get("language", "fr"); name = "French" if lang == "fr" else "Japanese"
+    title = f'{meta["title"]} in {name} | Day {meta["day"]} #Shorts'
+    body = (f'{BRAND[lang]} - day {meta["day"]}: {meta["title"].lower()}, explained in English for beginners.\n'
+            f'Write your sentence in the comments, and follow {BRAND[lang]} for the next one!\n\n'
+            f'#Learn{name} #{name}ForBeginners #{name}')
+    for ext, text in (("description.txt", title + "\n" + body), ("caption.txt", title.replace(" #Shorts", "") + "\n\n" + body)):
+        with open(os.path.join(out, f"{stem}.{ext}"), "w", encoding="utf-8") as f: f.write(text + "\n")
 
 if __name__ == "__main__": main()
