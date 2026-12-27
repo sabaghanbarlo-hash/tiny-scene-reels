@@ -11,4 +11,4 @@ stand   | Je; *me; lève | fr:Je me lève. ; en:I get up. | I get up. | annoyed/
 shower  | Je; *me; douche | fr:Je me douche. ; en:I take a shower. | I take a shower. | joy/cheer/sway > laugh/hips/sway
 dress   | Je; *m’; habille | fr:Je m'habille. ; en:I get dressed. Before a vowel or a silent H, the little word gets shorter. | Before a vowel or silent h, it gets shorter | determined/hips > surprised/shrug > joy/show/jump
 mirror  | Your turn | en:Your turn! What do you do first? Write one sentence in the comments. | Your turn! Write one sentence. | excited/point > thinking/think
-calendar| Day 2 | en:Follow Tiny French for day two! | Follow for Day 2! | excited/wave/jump > joy/cheer
+follow  | Follow | en:Follow Tiny French for day two! | See you on Day 2! | excited/wave/jump > joy/wave
