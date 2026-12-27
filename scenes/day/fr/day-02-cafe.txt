@@ -1,0 +1,12 @@
+presenter: Adrien
+day: 2
+title: Ordering at a café
+# scene | chips (* = highlight) | voice segments (en: / fr:) | English subtitle | acting
+cafe    | Order like *this | en:Want to order in a French café? Don't just say the drink! | Ordering at a French café? | surprised/wave/walk > excited/point
+calendar| Day 2 | en:Welcome to day two: ordering at a café. | Day 2: at the café | joy/wave/jump
+cafe    | *Je *voudrais | fr:Je voudrais. ; en:It means, I would like. | "Je voudrais" means "I would like" | happy/show > joy/point
+cafe    | Je; voudrais; *un café | fr:Je voudrais un café. ; en:I would like a coffee. | I would like a coffee. | happy/show > joy/cheer
+kitchen | Je; voudrais; *une crêpe | fr:Je voudrais une crêpe. ; en:I would like a crêpe. | I would like a crêpe. | thinking/think > joy/hips/jump
+cafe    | *S’il vous plaît | fr:S'il vous plaît. ; en:Add this to be polite. It means please. | "S'il vous plaît" means "please" | happy/bow > joy/clasp
+park    | Your turn | en:Your turn! What would you like? Write it in the comments. | Your turn! What would you like? | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for day three! | See you on Day 3! | excited/wave/jump > joy/wave
