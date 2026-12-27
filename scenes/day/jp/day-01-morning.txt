@@ -1,0 +1,14 @@
+language: ja
+presenter: Mika
+day: 1
+title: Morning routine
+# scene | chips (word~romaji, * = highlight) | voice segments (en: / ja:) | English subtitle | acting
+bed     | Japanese~; *mornings~ | en:Can you describe your morning in Japanese? | Can you describe your morning in Japanese? | sleep//lie > surprised/cheer/jump
+calendar| Day 1~ | en:Welcome to day one. Today: your morning routine. | Day 1: your morning routine | joy/wave/jump
+wake    | *起きます~okimasu | ja:起きます。 ; en:I wake up. | okimasu: I wake up. | sleep//lie > surprised/cheer
+mirror  | 顔~kao; *を~o; 洗います~araimasu | ja:顔を洗います。 ; en:I wash my face. | kao o araimasu: I wash my face. | happy/hips > joy/show
+mirror  | *を~o | en:This little word comes after the thing you do something to. ; ja:を。 | "o" marks the thing that gets the action | thinking/think > joy/point
+kitchen | 朝ご飯~asagohan; *を~o; 食べます~tabemasu | ja:朝ご飯を食べます。 ; en:I eat breakfast. | asagohan o tabemasu: I eat breakfast. | joy/cheer/sway > laugh/hips/sway
+stand   | *行ってきます~ittekimasu | ja:行ってきます。 ; en:Say this when you leave home. | ittekimasu: I'm off! | happy/wave/walk > joy/wave/jump
+park    | Your turn~ | en:Your turn! What do you eat in the morning? Tell me in the comments. | Your turn! What do you eat in the morning? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for day two! | See you on Day 2! | excited/wave/jump > joy/wave
