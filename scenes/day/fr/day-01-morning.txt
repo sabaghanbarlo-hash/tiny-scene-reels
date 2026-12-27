@@ -1,0 +1,14 @@
+presenter: Marinette
+day: 1
+title: Morning routine
+# scene | chips (* = highlight) | voice segments (en: / fr:) | English subtitle | acting beats (expression/pose/move, > = next)
+bed     | In French; you wake *yourself | en:In French, you don't just wake up. You wake yourself up! | In French, you wake YOURSELF up! | sleep//lie > surprised/cheer/jump
+calendar| Day 1 | en:Welcome to day one. Today: your morning routine. | Day 1: your morning routine | excited/wave/walk > joy/point
+mirror  | Je; *me; verb | en:The secret is one little word before the verb. | One little word goes before the verb | thinking/think > smirk/point
+mirror  | *me = myself | fr:me. ; en:It means myself. | It means "myself" | joy/clasp/jump > happy/hips
+wake    | Je; *me; réveille | fr:Je me réveille. ; en:I wake up. | I wake up. | sleep//lie > surprised/cheer
+stand   | Je; *me; lève | fr:Je me lève. ; en:I get up. | I get up. | annoyed/think > joy/cheer/jump
+shower  | Je; *me; douche | fr:Je me douche. ; en:I take a shower. | I take a shower. | joy/cheer/sway > laugh/hips/sway
+dress   | Je; *m’; habille | fr:Je m'habille. ; en:I get dressed. Before a vowel or a silent H, the little word gets shorter. | Before a vowel or silent h, it gets shorter | determined/hips > surprised/shrug > joy/show/jump
+mirror  | Your turn | en:Your turn! What do you do first? Write one sentence in the comments. | Your turn! Write one sentence. | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for day two! | See you on Day 2! | excited/wave/jump > joy/wave

@@ -1,0 +1,13 @@
+language: ja
+presenter: Alex
+day: 2
+title: Ordering at a café
+# scene | chips (word~romaji, * = highlight) | voice segments (en: / ja:) | English subtitle | acting
+cafe    | Order like~; *this~ | en:Want to order at a Japanese café? Here is the easy way. | Ordering at a Japanese café? | surprised/wave/walk > excited/point
+calendar| Day 2~ | en:Welcome to day two: ordering at a café. | Day 2: at the café | joy/wave/jump
+cafe    | *ください~kudasai | ja:ください。 ; en:It means, please give me. | kudasai: please give me | happy/show > joy/point
+cafe    | コーヒー~kōhī; *を~o; ください~kudasai | ja:コーヒーをください。 ; en:Coffee, please. | kōhī o kudasai: Coffee, please. | happy/show > joy/cheer
+kitchen | ケーキ~kēki; *を~o; ください~kudasai | ja:ケーキをください。 ; en:Cake, please. | kēki o kudasai: Cake, please. | thinking/think > joy/hips/jump
+cafe    | *お願いします~onegaishimasu | ja:お願いします。 ; en:This is another polite way to say please. | onegaishimasu: a polite "please" | happy/bow > joy/clasp
+park    | Your turn~ | en:Your turn! What would you like? Write it in the comments. | Your turn! What would you like? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for day three! | See you on Day 3! | excited/wave/jump > joy/wave
