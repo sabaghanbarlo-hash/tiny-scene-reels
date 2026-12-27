@@ -4,7 +4,7 @@
 """
 import argparse, asyncio, math, os, subprocess, sys, tempfile, functools
 import numpy as np, edge_tts
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(ROOT, "fr"), os.path.join(ROOT, "fr", "story")]
 import rigsvg as RS
@@ -13,7 +13,8 @@ W, H, FPS, FLOOR = 720, 1280, 24, 940
 VOICES = {"en": "en-US-AvaNeural", "Marinette": "fr-FR-DeniseNeural", "Adrien": "fr-FR-HenriNeural"}
 THEMES = {"bed": ("#fbc02d", "#e65100"), "calendar": ("#3fd19a", "#0b8a78"), "mirror": ("#a18cff", "#4a34b0"),
           "wake": ("#ffc93c", "#d35400"), "stand": ("#ff9e7a", "#b0274f"), "shower": ("#4fd0f0", "#0d66b0"),
-          "dress": ("#ffb28a", "#c0345c")}
+          "dress": ("#ffb28a", "#c0345c"),
+          "cafe": ("#d98c5f", "#7a3f2a"), "kitchen": ("#f6c28b", "#a9552f"), "park": ("#8fd3f4", "#4f9d4a"), "follow": ("#5b4bb7", "#2c1f66")}
 
 def font(n):
     for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"):
@@ -51,8 +52,7 @@ def voice(lines, who, tmp):
         ln["end"] = t
     return np.concatenate(audio)
 
-@functools.lru_cache(maxsize=None)
-def background(scene, day):
+def base_scene(scene, day):
     top, bot = (Image.new("RGB", (1, 1), c).getpixel((0, 0)) for c in THEMES[scene])
     im = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(im)
     for y in range(H):
@@ -92,7 +92,96 @@ def background(scene, day):
             d.text((x + 23, y + 21), str(i + 1), font=font(20), fill="white" if i + 1 == day else "#334155", anchor="mm")
     return im
 
-@functools.lru_cache(maxsize=900)
+def glow(im, x, y, r, color, alpha):
+    g = Image.new("RGBA", (r * 4, r * 4))
+    ImageDraw.Draw(g).ellipse((r, r, r * 3, r * 3), fill=color + (alpha,))
+    im.alpha_composite(g.filter(ImageFilter.GaussianBlur(r * .5)), (x - r * 2, y - r * 2))
+
+@functools.lru_cache(maxsize=None)
+def background(scene, day):
+    """Base scene plus room detail and warm light."""
+    plain = base_scene(scene, day)
+    im = plain.copy(); d = ImageDraw.Draw(im)
+    if scene == "park":
+        for x, y in ((90, 470), (420, 420), (600, 520)):
+            for dx, dy, r in ((0, 0, 34), (36, -16, 44), (78, 0, 32)): d.ellipse((x + dx - r, y + dy - r, x + dx + r, y + dy + r), fill="white")
+        for x, r in ((0, 190), (260, 140), (520, 210), (720, 150)): d.ellipse((x - r, FLOOR - r, x + r, FLOOR + r // 3), fill="#63b557")
+        d.rectangle((0, FLOOR, W, H), fill="#4f9d4a")
+        for x in (90, 640):
+            d.rectangle((x - 16, 700, x + 16, FLOOR), fill="#8a5a3b"); d.ellipse((x - 90, 560, x + 90, 750), fill="#2f8a4c"); d.ellipse((x - 55, 590, x + 20, 660), fill="#45a861")
+        for i in range(40):
+            x, y = (i * 97) % W, FLOOR + 30 + (i * 53) % 300
+            d.ellipse((x, y, x + 10, y + 10), fill=("#ffe27a", "#ff8fb1", "#ffffff")[i % 3])
+        return im
+    # wallpaper dots and floor boards
+    for j, y in enumerate(range(190, FLOOR - 30, 64)):
+        for x in range(30 + 32 * (j % 2), W, 64): d.ellipse((x, y, x + 6, y + 6), fill=(255, 255, 255, 255))
+    for j, y in enumerate(range(FLOOR + 40, H, 60)):
+        d.line((0, y, W, y), fill=(60, 30, 20, 255), width=3)
+        for x in range(90 + 160 * (j % 2), W, 320): d.line((x, y - 56, x, y), fill=(60, 30, 20, 255), width=3)
+    # paste the scene furniture back over the wallpaper
+    mask = Image.new("L", (W, H)); md = ImageDraw.Draw(mask)
+    for b in FURNITURE.get(scene, []): md.rounded_rectangle(b, 24, fill=255)
+    im.paste(plain, (0, 0), mask); d = ImageDraw.Draw(im)
+    d.ellipse((60, FLOOR + 6, 480, FLOOR + 80), fill="#c94f6d"); d.ellipse((100, FLOOR + 17, 440, FLOOR + 69), fill="#f4a6b8")
+    # shelf with books and a framed Eiffel Tower
+    d.rounded_rectangle((40, 395, 250, 410), 6, fill="#8a5a3b")
+    for i, c in enumerate(("#3b82f6", "#f02f6b", "#3fd19a", "#fbbf24", "#6d28d9")):
+        d.rounded_rectangle((56 + i * 27, 345 + (i % 2) * 10, 78 + i * 27, 395), 4, fill=c)
+    d.rounded_rectangle((560, 330, 675, 420), 8, fill="#fff7e6", outline="#8a5a3b", width=8)
+    d.polygon([(617, 345), (598, 408), (608, 408), (617, 385), (627, 408), (637, 408)], fill="#475569"); d.line((603, 390, 632, 390), fill="#475569", width=4)
+    if scene == "cafe":
+        for i in range(12): d.pieslice((i * 60, 130, i * 60 + 60, 200), 0, 180, fill="#b4232f" if i % 2 else "#fff7e6")
+        d.rounded_rectangle((400, 790, 700, 815), 10, fill="#8a5a3b"); d.rectangle((535, 815, 565, FLOOR), fill="#6b4128")
+        for x in (450, 590):
+            d.rounded_rectangle((x, 742, x + 58, 790), 10, fill="white"); d.arc((x + 46, 752, x + 78, 780), 270, 90, fill="white", width=8)
+            for k in (14, 34): d.arc((x + k, 700, x + k + 16, 736), 90, 270, fill="white", width=4)
+    if scene == "kitchen":
+        d.rounded_rectangle((390, 780, 710, FLOOR), 14, fill="#fff1dc", outline="#8a5a3b", width=6); d.rectangle((380, 765, 720, 790), fill="#8a5a3b")
+        d.rounded_rectangle((440, 700, 540, 765), 16, fill="#e0525f"); d.rounded_rectangle((428, 690, 552, 708), 8, fill="#b4232f")
+        for i, c in enumerate(("#ef4444", "#f59e0b", "#84cc16")): d.ellipse((580 + i * 36, 728, 620 + i * 36, 765), fill=c)
+    # hanging lamp, warm pools of light, soft evening shading at the edges
+    d.line((360, 0, 360, 120), fill="#4a2c20", width=4); d.pieslice((315, 105, 405, 185), 180, 360, fill="#f2b632")
+    glow(im, 360, 170, 130, (255, 214, 120), 120); glow(im, 120, 640, 110, (255, 196, 110), 70)
+    shade = Image.new("L", (W, H), 90); ImageDraw.Draw(shade).ellipse((-180, 40, W + 180, H - 60), fill=0)
+    dark = Image.new("RGBA", (W, H), (40, 15, 45, 255)); dark.putalpha(shade.filter(ImageFilter.GaussianBlur(120)))
+    im.alpha_composite(dark)
+    return im
+
+@functools.lru_cache(maxsize=None)
+def bulb(c):
+    g = Image.new("RGBA", (64, 64))
+    glow(g, 32, 32, 12, c, 190)
+    ImageDraw.Draw(g).ellipse((26, 26, 38, 40), fill=(255, 248, 214, 255))
+    return g
+
+def fairy_lights(im, t):
+    d = ImageDraw.Draw(im)
+    pts = [(x, int(165 + 34 * abs(math.sin(x / 180 * math.pi)))) for x in range(0, W + 1, 12)]
+    d.line(pts, fill="#4a2c20", width=3)
+    for i, x in enumerate(range(36, W, 72)):
+        y = int(165 + 34 * abs(math.sin(x / 180 * math.pi)))
+        if math.sin(t * 3 + i * 1.7) > -.6: im.alpha_composite(bulb(((255, 190, 90), (255, 120, 150), (120, 210, 255))[i % 3]), (x - 32, y - 26))
+
+def follow_card(im, t, age):
+    d = ImageDraw.Draw(im)
+    k = min(1, age / .35); y = int(235 + (1 - k) * 60)
+    d.rounded_rectangle((60, y, 660, y + 230), 44, fill="#fff7fb", outline="#f02f6b", width=8)
+    d.text((360, y + 62), "Follow", font=font(50), fill="#1e1b4b", anchor="mm")
+    d.text((360, y + 132), "Tiny French", font=font(70), fill="#2563eb", anchor="mm")
+    d.text((360, y + 192), "A new tiny lesson every day", font=font(28), fill="#64748b", anchor="mm")
+    for i in range(10):
+        q = (t * .35 + i / 10) % 1; x, hy, r = 50 + (i * 137) % 620, 930 - 480 * q, 11 + i % 3 * 4
+        d.ellipse((x - r, hy - r, x, hy), fill="#ff6b96"); d.ellipse((x, hy - r, x + r, hy), fill="#ff6b96")
+        d.polygon([(x - r, hy - r / 2), (x + r, hy - r / 2), (x, hy + r)], fill="#ff6b96")
+
+FURNITURE = {
+    "bed": [(55, 435, 215, 615), (375, 695, 712, FLOOR)], "wake": [(55, 435, 215, 615), (375, 695, 712, FLOOR)],
+    "mirror": [(425, 445, 675, FLOOR), (0, 745, 140, FLOOR)], "stand": [(505, 445, 665, 625), (20, 745, 160, FLOOR), (550, 745, 690, FLOOR)],
+    "shower": [(425, 425, 675, FLOOR)], "dress": [(445, 465, 695, FLOOR)], "calendar": [(125, 355, 595, 665)],
+}
+
+@functools.lru_cache(maxsize=150)
 def sprite(who, mouth, blink, expr, pose, pk, arm, walk, tick):
     cfg = dict(fr=True, hair=(50, 68, 122), skin=(253, 227, 203), top=(88, 130, 182), accent=(228, 140, 152),
                long_hair=False, trouser=(236, 228, 212), shoe=(214, 64, 70))
@@ -181,10 +270,13 @@ def main():
             mouth = 2 if level > 2500 else 1 if level > 600 else 0
             sc = ln["scene"]
             im = background(sc, day).copy()
+            if sc != "park": fairy_lights(im, t)
             n = len(ln["beats"]); span = (ln["end"] - ln["start"]) / n
             j = min(n - 1, int(max(0, t - ln["start"]) / span))
             act(im, who, ln["beats"][j], max(0, t - ln["start"] - j * span), t, mouth, sc)
-            chips(im, ln["chips"], t - ln["start"]); subtitle(im, ln["sub"])
+            if sc == "follow": follow_card(im, t, t - ln["start"])
+            else: chips(im, ln["chips"], t - ln["start"])
+            subtitle(im, ln["sub"])
             ff.stdin.write(im.convert("RGB").tobytes())
         ff.stdin.close()
         if ff.wait(): raise SystemExit("ffmpeg failed")
