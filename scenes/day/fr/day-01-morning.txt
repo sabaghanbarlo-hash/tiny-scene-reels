@@ -1,0 +1,14 @@
+presenter: Marinette
+day: 1
+title: Morning routine
+# scene | chips (* = highlight) | voice segments (en: / fr:) | English subtitle
+bed     | In French; you wake *yourself | en:In French, you don't just wake up. You wake yourself up! | In French, you wake YOURSELF up!
+calendar| Day 1 | en:Welcome to day one. Today: your morning routine. | Day 1: your morning routine
+mirror  | Je; *me; verb | en:The secret is one little word before the verb. | One little word goes before the verb
+mirror  | *me = myself | fr:me. ; en:It means myself. | It means "myself"
+wake    | Je; *me; réveille | fr:Je me réveille. ; en:I wake up. | I wake up.
+stand   | Je; *me; lève | fr:Je me lève. ; en:I get up. | I get up.
+shower  | Je; *me; douche | fr:Je me douche. ; en:I take a shower. | I take a shower.
+dress   | Je; *m’; habille | fr:Je m'habille. ; en:I get dressed. Before a vowel or a silent H, the little word gets shorter. | Before a vowel or silent h, it gets shorter
+mirror  | Your turn | en:Your turn! What do you do first? Write one sentence in the comments. | Your turn! Write one sentence.
+calendar| Day 2 | en:Follow Tiny French for day two! | Follow for Day 2!
