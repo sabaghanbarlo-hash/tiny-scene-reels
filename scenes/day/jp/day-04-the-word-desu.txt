@@ -1,0 +1,10 @@
+language: ja
+presenter: Alex
+day: 4
+title: The word desu
+kitchen | がくせい~gakusei; *です~desu | en:Do you need a word for am, is and are? In Japanese, one word does it. | Do you need a word for am, is and are? In Japanese, one word does it. | surprised/cheer/jump > excited/point
+mirror  | がくせい~gakusei; *です~desu | en:Put desu at the end to make a polite sentence. | Put desu at the end to make a polite sentence. | thinking/think > joy/point
+kitchen | がくせい~gakusei; *です~desu | ja:がくせいです。 ; en:I am a student. | gakusei desu: I am a student. | happy/show > joy/cheer
+kitchen | いい~ii; てんき~tenki; *です~desu | ja:いいてんきです。 ; en:It is nice weather. | ii tenki desu: It is nice weather. | happy/hips > joy/show
+park    | Your turn~ | en:What are you? Try it with desu. Write it in the comments. | What are you? Try it with desu. | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

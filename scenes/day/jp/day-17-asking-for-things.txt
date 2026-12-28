@@ -1,0 +1,10 @@
+language: ja
+presenter: Mika
+day: 17
+title: Asking for things
+cafe    | みず~mizu; *を~o; *ください~kudasai | en:Pointing is not enough. Say this to get what you want. | Pointing is not enough. Say this to get what you want. | surprised/cheer/jump > excited/point
+mirror  | みず~mizu; *を~o; *ください~kudasai | en:Name the thing, then o kudasai. | Name the thing, then o kudasai. | thinking/think > joy/point
+cafe    | みず~mizu; *を~o; *ください~kudasai | ja:みずをください。 ; en:Water, please. | mizu o kudasai: Water, please. | happy/show > joy/cheer
+cafe    | これ~kore; *を~o; *ください~kudasai | ja:これをください。 ; en:This one, please. | kore o kudasai: This one, please. | happy/hips > joy/show
+park    | Your turn~ | en:What would you order? Write it in the comments. | What would you order? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

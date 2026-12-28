@@ -1,0 +1,10 @@
+language: ja
+presenter: Mika
+day: 15
+title: And with the word to
+dress   | パン~pan; *と~to; コーヒー~koohii | en:Bread and coffee: how do you join them? | Bread and coffee: how do you join them? | surprised/cheer/jump > excited/point
+mirror  | パン~pan; *と~to; コーヒー~koohii | en:To joins nouns. It also means with. | To joins nouns. It also means with. | thinking/think > joy/point
+dress   | パン~pan; *と~to; コーヒー~koohii | ja:パンとコーヒー ; en:bread and coffee | pan to koohii: bread and coffee | happy/show > joy/cheer
+dress   | ともだち~tomodachi; *と~to; いきます~ikimasu | ja:ともだちといきます。 ; en:I go with a friend. | tomodachi to ikimasu: I go with a friend. | happy/hips > joy/show
+park    | Your turn~ | en:Who do you eat lunch with? Write it in the comments. | Who do you eat lunch with? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

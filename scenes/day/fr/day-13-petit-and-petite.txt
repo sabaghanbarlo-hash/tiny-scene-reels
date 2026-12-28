@@ -1,0 +1,9 @@
+presenter: Marinette
+day: 13
+title: Petit and petite
+stand   | un; *petit; chien | en:One silent letter changes how a word sounds. | One silent letter changes how a word sounds. | surprised/cheer/jump > excited/point
+mirror  | un; *petit; chien | en:Add e for feminine words. Now you hear the t. | Add e for feminine words. Now you hear the t. | thinking/think > joy/point
+stand   | un; *petit; chien | fr:un petit chien ; en:a small dog | "un petit chien" means a small dog | happy/show > joy/cheer
+stand   | une; *petite; maison | fr:une petite maison ; en:a small house | "une petite maison" means a small house | happy/hips > joy/show
+park    | Your turn | en:Is your home petite or grande? Write it in the comments. | Is your home petite or grande? | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

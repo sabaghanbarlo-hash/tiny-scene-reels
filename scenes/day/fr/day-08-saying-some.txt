@@ -1,0 +1,9 @@
+presenter: Adrien
+day: 8
+title: Saying some
+dress   | *du; pain | en:You cannot just say "I want bread" in French. | You cannot just say "I want bread" in French. | surprised/cheer/jump > excited/point
+mirror  | *du; pain | en:Use du, de la or des to say some. | Use du, de la or des to say some. | thinking/think > joy/point
+dress   | *du; pain | fr:du pain ; en:some bread | "du pain" means some bread | happy/show > joy/cheer
+dress   | *de la; soupe | fr:de la soupe ; en:some soup | "de la soupe" means some soup | happy/hips > joy/show
+park    | Your turn | en:What do you eat? Use du or de la. Write it in the comments. | What do you eat? Use du or de la. | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

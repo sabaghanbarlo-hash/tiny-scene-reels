@@ -1,0 +1,9 @@
+presenter: Adrien
+day: 4
+title: Un, une, des
+kitchen | *un; chat | en:One "a" in English, but three words in French. | One "a" in English, but three words in French. | surprised/cheer/jump > excited/point
+mirror  | *un; chat | en:Un is masculine, une is feminine, des is plural. | Un is masculine, une is feminine, des is plural. | thinking/think > joy/point
+kitchen | *un; chat | fr:un chat ; en:a cat | "un chat" means a cat | happy/show > joy/cheer
+kitchen | *une; fleur | fr:une fleur ; en:a flower | "une fleur" means a flower | happy/hips > joy/show
+park    | Your turn | en:What can you see? Use un or une. Write it in the comments. | What can you see? Use un or une. | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

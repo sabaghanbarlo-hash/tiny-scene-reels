@@ -1,0 +1,10 @@
+language: ja
+presenter: Mika
+day: 9
+title: Arimasu and imasu
+bed     | ねこ~neko; が~ga; *います~imasu | en:A cat and a chair both exist. But they need different verbs. | A cat and a chair both exist. But they need different verbs. | surprised/cheer/jump > excited/point
+mirror  | ねこ~neko; が~ga; *います~imasu | en:Imasu is for people and animals. Arimasu is for things. | Imasu is for people and animals. Arimasu is for things. | thinking/think > joy/point
+bed     | ねこ~neko; が~ga; *います~imasu | ja:ねこがいます。 ; en:There is a cat. | neko ga imasu: There is a cat. | happy/show > joy/cheer
+bed     | いす~isu; が~ga; *あります~arimasu | ja:いすがあります。 ; en:There is a chair. | isu ga arimasu: There is a chair. | happy/hips > joy/show
+park    | Your turn~ | en:What is in your room? Write it in the comments. | What is in your room? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

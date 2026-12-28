@@ -1,0 +1,9 @@
+presenter: Marinette
+day: 9
+title: Verbs ending in er
+bed     | Je; *parle | en:Learn one pattern and unlock hundreds of verbs. | Learn one pattern and unlock hundreds of verbs. | surprised/cheer/jump > excited/point
+mirror  | Je; *parle | en:Drop er, then add e for I and es for you. | Drop er, then add e for I and es for you. | thinking/think > joy/point
+bed     | Je; *parle | fr:Je parle. ; en:I speak. | "Je parle." means I speak. | happy/show > joy/cheer
+bed     | Tu; *chantes | fr:Tu chantes. ; en:You sing. | "Tu chantes." means You sing. | happy/hips > joy/show
+park    | Your turn | en:What do you like? Start with j'aime. Write it in the comments. | What do you like? Start with j'aime. | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

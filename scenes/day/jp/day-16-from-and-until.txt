@@ -1,0 +1,10 @@
+language: ja
+presenter: Alex
+day: 16
+title: From and until
+bed     | くじ~kuji; *から~kara; ごじ~goji; *まで~made | en:From nine to five, in two little words. | From nine to five, in two little words. | surprised/cheer/jump > excited/point
+mirror  | くじ~kuji; *から~kara; ごじ~goji; *まで~made | en:Kara means from. Made means until. | Kara means from. Made means until. | thinking/think > joy/point
+bed     | くじ~kuji; *から~kara; ごじ~goji; *まで~made | ja:くじからごじまで ; en:from nine until five | kuji kara goji made: from nine until five | happy/show > joy/cheer
+bed     | とうきょう~toukyou; *から~kara; きょうと~kyouto; *まで~made | ja:とうきょうからきょうとまで ; en:from Tokyo to Kyoto | toukyou kara kyouto made: from Tokyo to Kyoto | happy/hips > joy/show
+park    | Your turn~ | en:When do you study? Write it in the comments. | When do you study? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

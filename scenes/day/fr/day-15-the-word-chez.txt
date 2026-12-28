@@ -1,0 +1,9 @@
+presenter: Marinette
+day: 15
+title: The word chez
+dress   | *chez; moi | en:One short word means at someone's home or shop. | One short word means at someone's home or shop. | surprised/cheer/jump > excited/point
+mirror  | *chez; moi | en:Use chez with a person or their job. | Use chez with a person or their job. | thinking/think > joy/point
+dress   | *chez; moi | fr:chez moi ; en:at my place | "chez moi" means at my place | happy/show > joy/cheer
+dress   | *chez; le; boulanger | fr:chez le boulanger ; en:at the baker's | "chez le boulanger" means at the baker's | happy/hips > joy/show
+park    | Your turn | en:Where are you tonight? Write it in the comments. | Where are you tonight? | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

@@ -1,0 +1,9 @@
+presenter: Marinette
+day: 3
+title: Le or la
+cafe    | le; livre | en:Table is a girl and book is a boy? In French, every noun has a gender. | Table is a girl and book is a boy? In French, every noun has a gender. | surprised/cheer/jump > excited/point
+mirror  | le; livre | en:Use le for masculine words and la for feminine words. | Use le for masculine words and la for feminine words. | thinking/think > joy/point
+cafe    | le; livre | fr:le livre ; en:the book | "le livre" means the book | happy/show > joy/cheer
+cafe    | *la; table | fr:la table ; en:the table | "la table" means the table | happy/hips > joy/show
+park    | Your turn | en:Name one thing near you with le or la. Write it in the comments. | Name one thing near you with le or la. | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

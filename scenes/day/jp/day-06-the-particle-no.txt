@@ -1,0 +1,10 @@
+language: ja
+presenter: Alex
+day: 6
+title: The particle no
+stand   | わたし~watashi; *の~no; かばん~kaban; です~desu | en:My bag, your bag, Japan's food. One word does it all. | My bag, your bag, Japan's food. One word does it all. | surprised/cheer/jump > excited/point
+mirror  | わたし~watashi; *の~no; かばん~kaban; です~desu | en:No links the owner to the thing. | No links the owner to the thing. | thinking/think > joy/point
+stand   | わたし~watashi; *の~no; かばん~kaban; です~desu | ja:わたしのかばんです。 ; en:It is my bag. | watashi no kaban desu: It is my bag. | happy/show > joy/cheer
+stand   | にほん~nihon; *の~no; たべもの~tabemono; です~desu | ja:にほんのたべものです。 ; en:It is Japanese food. | nihon no tabemono desu: It is Japanese food. | happy/hips > joy/show
+park    | Your turn~ | en:What is yours? Try watashi no. Write it in the comments. | What is yours? Try watashi no. | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

@@ -1,0 +1,9 @@
+presenter: Adrien
+day: 14
+title: Au, à la, aux
+mirror  | *au; parc | en:To the park, to the beach: French changes the word. | To the park, to the beach: French changes the word. | surprised/cheer/jump > excited/point
+mirror  | *au; parc | en:Au is for le words. À la is for la words. Aux is for plurals. | Au is for le words. À la is for la words. Aux is for plurals. | thinking/think > joy/point
+mirror  | *au; parc | fr:au parc ; en:to the park | "au parc" means to the park | happy/show > joy/cheer
+mirror  | *à la; plage | fr:à la plage ; en:to the beach | "à la plage" means to the beach | happy/hips > joy/show
+park    | Your turn | en:Where do you go on Sunday? Write it in the comments. | Where do you go on Sunday? | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

@@ -1,0 +1,10 @@
+language: ja
+presenter: Mika
+day: 11
+title: Yes and no verbs
+kitchen | のみ~nomi; *ます~masu | en:One ending turns I eat into I do not eat. | One ending turns I eat into I do not eat. | surprised/cheer/jump > excited/point
+mirror  | のみ~nomi; *ます~masu | en:Masu means you do. Masen means you do not. | Masu means you do. Masen means you do not. | thinking/think > joy/point
+kitchen | のみ~nomi; *ます~masu | ja:のみます。 ; en:I drink. | nomimasu: I drink. | happy/show > joy/cheer
+kitchen | のみ~nomi; *ません~masen | ja:のみません。 ; en:I do not drink. | nomimasen: I do not drink. | happy/hips > joy/show
+park    | Your turn~ | en:What do you not eat? Write it in the comments. | What do you not eat? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

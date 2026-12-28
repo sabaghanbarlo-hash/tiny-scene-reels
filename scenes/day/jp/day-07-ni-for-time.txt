@@ -1,0 +1,10 @@
+language: ja
+presenter: Mika
+day: 7
+title: Ni for time
+mirror  | しちじ~shichiji; *に~ni; おきます~okimasu | en:At seven, on Sunday: which word do you need? | At seven, on Sunday: which word do you need? | surprised/cheer/jump > excited/point
+mirror  | しちじ~shichiji; *に~ni; おきます~okimasu | en:Use ni after a clock time or a day. | Use ni after a clock time or a day. | thinking/think > joy/point
+mirror  | しちじ~shichiji; *に~ni; おきます~okimasu | ja:しちじにおきます。 ; en:I wake up at seven. | shichiji ni okimasu: I wake up at seven. | happy/show > joy/cheer
+mirror  | にちようび~nichiyoubi; *に~ni; いきます~ikimasu | ja:にちようびにいきます。 ; en:I go on Sunday. | nichiyoubi ni ikimasu: I go on Sunday. | happy/hips > joy/show
+park    | Your turn~ | en:What time do you wake up? Write it in the comments. | What time do you wake up? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

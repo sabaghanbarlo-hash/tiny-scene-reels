@@ -1,0 +1,9 @@
+presenter: Marinette
+day: 11
+title: Easy questions
+kitchen | *Est-ce que; tu; viens | en:Ask any question by adding three little words. | Ask any question by adding three little words. | surprised/cheer/jump > excited/point
+mirror  | *Est-ce que; tu; viens | en:Put est-ce que in front of a sentence. | Put est-ce que in front of a sentence. | thinking/think > joy/point
+kitchen | *Est-ce que; tu; viens | fr:Est-ce que tu viens ? ; en:Are you coming? | "Est-ce que tu viens ?" means Are you coming? | happy/show > joy/cheer
+kitchen | *Est-ce que; ça; va | fr:Est-ce que ça va ? ; en:Are you okay? | "Est-ce que ça va ?" means Are you okay? | happy/hips > joy/show
+park    | Your turn | en:Ask me a question with est-ce que. Write it in the comments. | Ask me a question with est-ce que. | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

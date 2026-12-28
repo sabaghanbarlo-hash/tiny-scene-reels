@@ -1,0 +1,9 @@
+presenter: Marinette
+day: 7
+title: The verb être
+mirror  | Je; *suis; étudiant | en:I am, you are: the verb you need every day. | I am, you are: the verb you need every day. | surprised/cheer/jump > excited/point
+mirror  | Je; *suis; étudiant | en:Je suis means I am. Tu es means you are. | Je suis means I am. Tu es means you are. | thinking/think > joy/point
+mirror  | Je; *suis; étudiant | fr:Je suis étudiant. ; en:I am a student. | "Je suis étudiant." means I am a student. | happy/show > joy/cheer
+mirror  | Tu; *es; gentil | fr:Tu es gentil. ; en:You are kind. | "Tu es gentil." means You are kind. | happy/hips > joy/show
+park    | Your turn | en:Describe yourself with je suis. Write it in the comments. | Describe yourself with je suis. | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

@@ -1,0 +1,10 @@
+language: ja
+presenter: Alex
+day: 12
+title: The past with mashita
+park    | み~mi; *ました~mashita | en:How do you say you did it yesterday? | How do you say you did it yesterday? | surprised/cheer/jump > excited/point
+mirror  | み~mi; *ました~mashita | en:Change masu to mashita for the past. | Change masu to mashita for the past. | thinking/think > joy/point
+park    | み~mi; *ました~mashita | ja:みました。 ; en:I watched. | mimashita: I watched. | happy/show > joy/cheer
+park    | きのう~kinou; すし~sushi; を~o; *たべました~tabemashita | ja:きのう、すしをたべました。 ; en:I ate sushi yesterday. | kinou, sushi o tabemashita: I ate sushi yesterday. | happy/hips > joy/show
+park    | Your turn~ | en:What did you do yesterday? Write it in the comments. | What did you do yesterday? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

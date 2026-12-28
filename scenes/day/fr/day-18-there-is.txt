@@ -1,0 +1,9 @@
+presenter: Adrien
+day: 18
+title: There is
+kitchen | *Il y a; un; problème | en:Two words, three sounds, used all day. | Two words, three sounds, used all day. | surprised/cheer/jump > excited/point
+mirror  | *Il y a; un; problème | en:Il y a means there is and there are. | Il y a means there is and there are. | thinking/think > joy/point
+kitchen | *Il y a; un; problème | fr:Il y a un problème. ; en:There is a problem. | "Il y a un problème." means There is a problem. | happy/show > joy/cheer
+kitchen | *Il y a; des; fleurs | fr:Il y a des fleurs. ; en:There are flowers. | "Il y a des fleurs." means There are flowers. | happy/hips > joy/show
+park    | Your turn | en:What is on your desk? Write it in the comments. | What is on your desk? | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

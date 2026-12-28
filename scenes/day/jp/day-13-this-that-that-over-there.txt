@@ -1,0 +1,10 @@
+language: ja
+presenter: Mika
+day: 13
+title: This, that, that over there
+stand   | *これ~kore; は~wa; ほん~hon; です~desu | en:Three words for this and that. Which is which? | Three words for this and that. Which is which? | surprised/cheer/jump > excited/point
+mirror  | *これ~kore; は~wa; ほん~hon; です~desu | en:Kore is near me. Sore is near you. Are is far from both. | Kore is near me. Sore is near you. Are is far from both. | thinking/think > joy/point
+stand   | *これ~kore; は~wa; ほん~hon; です~desu | ja:これはほんです。 ; en:This is a book. | kore wa hon desu: This is a book. | happy/show > joy/cheer
+stand   | *あれ~are; は~wa; やま~yama; です~desu | ja:あれはやまです。 ; en:That over there is a mountain. | are wa yama desu: That over there is a mountain. | happy/hips > joy/show
+park    | Your turn~ | en:Point at something and say kore. Write it in the comments. | Point at something and say kore. | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

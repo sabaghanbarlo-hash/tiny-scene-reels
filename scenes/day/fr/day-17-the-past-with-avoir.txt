@@ -1,0 +1,9 @@
+presenter: Marinette
+day: 17
+title: The past with avoir
+cafe    | *J'ai; mangé | en:I ate, I saw: here is the easy past. | I ate, I saw: here is the easy past. | surprised/cheer/jump > excited/point
+mirror  | *J'ai; mangé | en:Use avoir plus the past form of the verb. | Use avoir plus the past form of the verb. | thinking/think > joy/point
+cafe    | *J'ai; mangé | fr:J'ai mangé. ; en:I ate. | "J'ai mangé." means I ate. | happy/show > joy/cheer
+cafe    | *J'ai; regardé; un; film | fr:J'ai regardé un film. ; en:I watched a film. | "J'ai regardé un film." means I watched a film. | happy/hips > joy/show
+park    | Your turn | en:What did you do yesterday? Write it in the comments. | What did you do yesterday? | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

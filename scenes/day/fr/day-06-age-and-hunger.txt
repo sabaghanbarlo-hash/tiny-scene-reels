@@ -1,0 +1,9 @@
+presenter: Adrien
+day: 6
+title: Age and hunger
+stand   | *J'ai; faim | en:In French you do not be hungry. You have hunger. | In French you do not be hungry. You have hunger. | surprised/cheer/jump > excited/point
+mirror  | *J'ai; faim | en:Use avoir, to have, for hunger, thirst and age. | Use avoir, to have, for hunger, thirst and age. | thinking/think > joy/point
+stand   | *J'ai; faim | fr:J'ai faim. ; en:I am hungry. | "J'ai faim." means I am hungry. | happy/show > joy/cheer
+stand   | *J'ai; vingt; ans | fr:J'ai vingt ans. ; en:I am twenty years old. | "J'ai vingt ans." means I am twenty years old. | happy/hips > joy/show
+park    | Your turn | en:How old are you? Write it in the comments. | How old are you? | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

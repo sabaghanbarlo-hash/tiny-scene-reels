@@ -1,0 +1,9 @@
+presenter: Marinette
+day: 19
+title: C'est or il est
+park    | *C'est; un; artiste | en:Both mean it is. Which one is right? | Both mean it is. Which one is right? | surprised/cheer/jump > excited/point
+mirror  | *C'est; un; artiste | en:Use c'est before a noun. Use il est before an adjective alone. | Use c'est before a noun. Use il est before an adjective alone. | thinking/think > joy/point
+park    | *C'est; un; artiste | fr:C'est un artiste. ; en:He is an artist. | "C'est un artiste." means He is an artist. | happy/show > joy/cheer
+park    | *Il est; gentil | fr:Il est gentil. ; en:He is kind. | "Il est gentil." means He is kind. | happy/hips > joy/show
+park    | Your turn | en:Describe a friend. Write it in the comments. | Describe a friend. | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

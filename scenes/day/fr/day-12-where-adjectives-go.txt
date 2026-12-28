@@ -1,0 +1,9 @@
+presenter: Adrien
+day: 12
+title: Where adjectives go
+park    | une; voiture; *rouge | en:A red car is a car red in French. | A red car is a car red in French. | surprised/cheer/jump > excited/point
+mirror  | une; voiture; *rouge | en:Most adjectives go after the noun. | Most adjectives go after the noun. | thinking/think > joy/point
+park    | une; voiture; *rouge | fr:une voiture rouge ; en:a red car | "une voiture rouge" means a red car | happy/show > joy/cheer
+park    | un; chat; *noir | fr:un chat noir ; en:a black cat | "un chat noir" means a black cat | happy/hips > joy/show
+park    | Your turn | en:Describe something you own. Write it in the comments. | Describe something you own. | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

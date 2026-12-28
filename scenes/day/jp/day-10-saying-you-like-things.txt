@@ -1,0 +1,10 @@
+language: ja
+presenter: Alex
+day: 10
+title: Saying you like things
+cafe    | すし~sushi; *が~ga; すき~suki; です~desu | en:"I suki sushi" is not right. Try this instead. | "I suki sushi" is not right. Try this instead. | surprised/cheer/jump > excited/point
+mirror  | すし~sushi; *が~ga; すき~suki; です~desu | en:Use the thing, then ga, then suki desu. | Use the thing, then ga, then suki desu. | thinking/think > joy/point
+cafe    | すし~sushi; *が~ga; すき~suki; です~desu | ja:すしがすきです。 ; en:I like sushi. | sushi ga suki desu: I like sushi. | happy/show > joy/cheer
+cafe    | いぬ~inu; *が~ga; すき~suki; です~desu | ja:いぬがすきです。 ; en:I like dogs. | inu ga suki desu: I like dogs. | happy/hips > joy/show
+park    | Your turn~ | en:What do you like? Write it in the comments. | What do you like? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

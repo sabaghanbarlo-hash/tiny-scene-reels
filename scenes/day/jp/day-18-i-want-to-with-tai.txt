@@ -1,0 +1,10 @@
+language: ja
+presenter: Alex
+day: 18
+title: I want to with tai
+kitchen | にほん~nihon; に~ni; *いきたい~ikitai; です~desu | en:How do you say you want to do something? | How do you say you want to do something? | surprised/cheer/jump > excited/point
+mirror  | にほん~nihon; に~ni; *いきたい~ikitai; です~desu | en:Swap masu for tai. | Swap masu for tai. | thinking/think > joy/point
+kitchen | にほん~nihon; に~ni; *いきたい~ikitai; です~desu | ja:にほんにいきたいです。 ; en:I want to go to Japan. | nihon ni ikitai desu: I want to go to Japan. | happy/show > joy/cheer
+kitchen | すし~sushi; を~o; *たべたい~tabetai; です~desu | ja:すしをたべたいです。 ; en:I want to eat sushi. | sushi o tabetai desu: I want to eat sushi. | happy/hips > joy/show
+park    | Your turn~ | en:What do you want to do? Write it in the comments. | What do you want to do? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

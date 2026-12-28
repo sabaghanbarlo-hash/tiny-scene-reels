@@ -1,0 +1,9 @@
+presenter: Adrien
+day: 10
+title: The easy future
+cafe    | Je; *vais; manger | en:Talk about the future without learning a new tense. | Talk about the future without learning a new tense. | surprised/cheer/jump > excited/point
+mirror  | Je; *vais; manger | en:Use aller, to go, plus the verb. | Use aller, to go, plus the verb. | thinking/think > joy/point
+cafe    | Je; *vais; manger | fr:Je vais manger. ; en:I am going to eat. | "Je vais manger." means I am going to eat. | happy/show > joy/cheer
+cafe    | Tu; *vas; voir | fr:Tu vas voir. ; en:You are going to see. | "Tu vas voir." means You are going to see. | happy/hips > joy/show
+park    | Your turn | en:What are you going to do today? Write it in the comments. | What are you going to do today? | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

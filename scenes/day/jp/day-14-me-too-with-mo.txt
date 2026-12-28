@@ -1,0 +1,10 @@
+language: ja
+presenter: Alex
+day: 14
+title: Me too with mo
+mirror  | わたし~watashi; *も~mo; がくせい~gakusei; です~desu | en:Me too is just one small swap. | Me too is just one small swap. | surprised/cheer/jump > excited/point
+mirror  | わたし~watashi; *も~mo; がくせい~gakusei; です~desu | en:Replace wa with mo to say also. | Replace wa with mo to say also. | thinking/think > joy/point
+mirror  | わたし~watashi; *も~mo; がくせい~gakusei; です~desu | ja:わたしもがくせいです。 ; en:I am a student too. | watashi mo gakusei desu: I am a student too. | happy/show > joy/cheer
+mirror  | これ~kore; *も~mo; おいしい~oishii; です~desu | ja:これもおいしいです。 ; en:This is tasty too. | kore mo oishii desu: This is tasty too. | happy/hips > joy/show
+park    | Your turn~ | en:What do you like too? Write it in the comments. | What do you like too? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

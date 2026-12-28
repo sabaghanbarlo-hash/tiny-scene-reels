@@ -1,0 +1,10 @@
+language: ja
+presenter: Mika
+day: 19
+title: Not cold, was cold
+park    | *さむくない~samukunai; です~desu | en:You cannot just add not to a Japanese adjective. | You cannot just add not to a Japanese adjective. | surprised/cheer/jump > excited/point
+mirror  | *さむくない~samukunai; です~desu | en:Change the last i: kunai means not, katta means was. | Change the last i: kunai means not, katta means was. | thinking/think > joy/point
+park    | *さむくない~samukunai; です~desu | ja:さむくないです。 ; en:It is not cold. | samukunai desu: It is not cold. | happy/show > joy/cheer
+park    | *さむかった~samukatta; です~desu | ja:さむかったです。 ; en:It was cold. | samukatta desu: It was cold. | happy/hips > joy/show
+park    | Your turn~ | en:How is the weather today? Write it in the comments. | How is the weather today? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

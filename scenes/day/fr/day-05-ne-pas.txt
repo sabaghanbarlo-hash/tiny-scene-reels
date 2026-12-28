@@ -1,0 +1,9 @@
+presenter: Marinette
+day: 5
+title: Ne pas
+park    | Je; *ne; sais; *pas | en:To say not, French wraps the verb like a sandwich. | To say not, French wraps the verb like a sandwich. | surprised/cheer/jump > excited/point
+mirror  | Je; *ne; sais; *pas | en:Put ne before the verb and pas after it. | Put ne before the verb and pas after it. | thinking/think > joy/point
+park    | Je; *ne; sais; *pas | fr:Je ne sais pas. ; en:I don't know. | "Je ne sais pas." means I don't know. | happy/show > joy/cheer
+park    | Je; *ne; fume; *pas | fr:Je ne fume pas. ; en:I don't smoke. | "Je ne fume pas." means I don't smoke. | happy/hips > joy/show
+park    | Your turn | en:What don't you like? Write it in the comments. | What don't you like? | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

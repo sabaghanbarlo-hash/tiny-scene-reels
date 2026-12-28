@@ -1,0 +1,10 @@
+language: ja
+presenter: Mika
+day: 3
+title: The particle wa
+cafe    | わたし~watashi; *は~wa; アレックス~arekkusu; です~desu | en:"I Alex" is not a Japanese sentence. What is missing? | "I Alex" is not a Japanese sentence. What is missing? | surprised/cheer/jump > excited/point
+mirror  | わたし~watashi; *は~wa; アレックス~arekkusu; です~desu | en:The little word wa marks the topic. It is written with the letter ha. | The little word wa marks the topic. It is written with the letter ha. | thinking/think > joy/point
+cafe    | わたし~watashi; *は~wa; アレックス~arekkusu; です~desu | ja:わたしはアレックスです。 ; en:I am Alex. | watashi wa arekkusu desu: I am Alex. | happy/show > joy/cheer
+cafe    | きょう~kyou; *は~wa; あつい~atsui; です~desu | ja:きょうはあついです。 ; en:Today is hot. | kyou wa atsui desu: Today is hot. | happy/hips > joy/show
+park    | Your turn~ | en:Who are you? Start with watashi wa. Write it in the comments. | Who are you? Start with watashi wa. | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

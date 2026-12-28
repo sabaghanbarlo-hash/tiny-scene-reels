@@ -1,0 +1,9 @@
+presenter: Adrien
+day: 16
+title: Mon, ma, mes
+bed     | *mon; père | en:My mother, my father: three words for my. | My mother, my father: three words for my. | surprised/cheer/jump > excited/point
+mirror  | *mon; père | en:The word matches the thing, not the owner. | The word matches the thing, not the owner. | thinking/think > joy/point
+bed     | *mon; père | fr:mon père ; en:my father | "mon père" means my father | happy/show > joy/cheer
+bed     | *ma; mère | fr:ma mère ; en:my mother | "ma mère" means my mother | happy/hips > joy/show
+park    | Your turn | en:Who is in your family? Write it in the comments. | Who is in your family? | excited/point > thinking/think
+follow  | Follow | en:Follow Tiny French for more! | Follow for more! | excited/wave/jump > joy/wave

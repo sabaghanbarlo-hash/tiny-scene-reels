@@ -1,0 +1,10 @@
+language: ja
+presenter: Mika
+day: 5
+title: Questions with ka
+park    | これ~kore; は~wa; おちゃ~ocha; です~desu; *か~ka | en:Turn any sentence into a question with one tiny sound. | Turn any sentence into a question with one tiny sound. | surprised/cheer/jump > excited/point
+mirror  | これ~kore; は~wa; おちゃ~ocha; です~desu; *か~ka | en:Add ka at the end. The word order stays the same. | Add ka at the end. The word order stays the same. | thinking/think > joy/point
+park    | これ~kore; は~wa; おちゃ~ocha; です~desu; *か~ka | ja:これはおちゃですか。 ; en:Is this tea? | kore wa ocha desu ka: Is this tea? | happy/show > joy/cheer
+park    | げんき~genki; です~desu; *か~ka | ja:げんきですか。 ; en:Are you well? | genki desu ka: Are you well? | happy/hips > joy/show
+park    | Your turn~ | en:Ask me one question ending in ka. Write it in the comments. | Ask me one question ending in ka. | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave

@@ -1,0 +1,10 @@
+language: ja
+presenter: Alex
+day: 8
+title: De for actions
+dress   | カフェ~kafe; *で~de; たべます~tabemasu | en:Eating "ni" a cafe is wrong. Here is why. | Eating "ni" a cafe is wrong. Here is why. | surprised/cheer/jump > excited/point
+mirror  | カフェ~kafe; *で~de; たべます~tabemasu | en:Use de for the place where an action happens. | Use de for the place where an action happens. | thinking/think > joy/point
+dress   | カフェ~kafe; *で~de; たべます~tabemasu | ja:カフェでたべます。 ; en:I eat at a cafe. | kafe de tabemasu: I eat at a cafe. | happy/show > joy/cheer
+dress   | いえ~ie; *で~de; ねます~nemasu | ja:いえでねます。 ; en:I sleep at home. | ie de nemasu: I sleep at home. | happy/hips > joy/show
+park    | Your turn~ | en:Where do you study? Write it in the comments. | Where do you study? | excited/point > thinking/think
+follow  | Follow~ | en:Follow Tiny Japanese for more! | Follow for more! | excited/wave/jump > joy/wave
