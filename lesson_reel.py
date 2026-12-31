@@ -286,7 +286,7 @@ def subtitle(im, text):
         d.text((W / 2, 1030 + i * 44), r, font=f, fill="white", anchor="mm", stroke_width=3, stroke_fill="#1e1b4b")
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("script"); ap.add_argument("-o", "--out", default="output")
+    ap = argparse.ArgumentParser(); ap.add_argument("script"); ap.add_argument("-o", "--out", default="output"); ap.add_argument("--cover-only", action="store_true")
     a = ap.parse_args()
     meta, lines = parse(a.script); who, day = meta["presenter"], int(meta["day"])
     lang = meta.get("language", "fr")
@@ -294,6 +294,8 @@ def main():
     load_rig(lang)
     os.makedirs(a.out, exist_ok=True)
     stem = os.path.splitext(os.path.basename(a.script))[0]; out = os.path.join(a.out, stem + ".mp4")
+    make_cover(meta, lines, who, os.path.join(a.out, stem + ".jpg"))
+    if a.cover_only: return
     with tempfile.TemporaryDirectory() as tmp:
         audio = voice(lines, who, tmp); wav = os.path.join(tmp, "a.raw"); audio.tofile(wav)
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -319,6 +321,29 @@ def main():
         if ff.wait(): raise SystemExit("ffmpeg failed")
     write_text(meta, lines, a.out, stem)
     print(out)
+
+def make_cover(meta, lines, who, path):
+    """Designed cover: day badge, big title, the lesson's first words and the presenter."""
+    day, name = int(meta["day"]), "FRENCH" if LANG == "fr" else "JAPANESE"
+    im = background(lines[0]["scene"], day).copy().convert("RGBA")
+    im.alpha_composite(Image.new("RGBA", (W, H), (30, 20, 60, 70)))
+    s = sprite(who, 1, False, "joy", "show" if "show" in RS.POSES else None, 1.0, 0, 0, 0)
+    s = s.resize((455, 780), Image.LANCZOS)
+    im.alpha_composite(s, ((W - 455) // 2, 540))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((180, 185, 540, 250), 32, fill="#ffd65c")
+    d.text((360, 217), f"{name}  \u00b7  DAY {day}", font=font(28), fill="#1e1b4b", anchor="mm")
+    d.rounded_rectangle((40, 275, 680, 520), 40, fill="#fffaf2")
+    rows = [""]
+    for word in meta["title"].split():
+        t = (rows[-1] + " " + word).strip()
+        if rows[-1] and font(76).getlength(t) > 590: rows.append(word)
+        else: rows[-1] = t
+    size = 76
+    while size > 34 and (max(font(size).getlength(r) for r in rows) > 590 or len(rows) * size * 1.2 > 215): size -= 4
+    for i, r in enumerate(rows):
+        d.text((360, 397 + (i - (len(rows) - 1) / 2) * size * 1.2), r, font=font(size), fill="#2c1f66", anchor="mm")
+    im.convert("RGB").resize((1080, 1920), Image.LANCZOS).save(path, quality=92)
 
 def write_text(meta, lines, out, stem):
     """Title/description for YouTube and caption for Instagram."""
